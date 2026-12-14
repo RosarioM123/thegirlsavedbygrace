@@ -135,15 +135,90 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
 @keyframes countryDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.country-track{animation:none}}
 #globeCanvas{width:100%;height:100%;display:block}
+
+/* ===== interactive upgrade ===== */
+#scrollStar{position:fixed;top:0;left:0;height:6px;background:var(--hot);z-index:60;width:0}
+#scrollStar img{position:absolute;right:-16px;top:-4px;width:34px;height:34px;filter:drop-shadow(2px 2px 0 rgba(17,17,17,.8))}
+#dotNav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;display:grid;gap:12px}
+#dotNav button{width:16px;height:16px;border-radius:50%;border:3px solid var(--black);background:#fff;cursor:pointer;padding:0;box-shadow:2px 2px 0 rgba(17,17,17,.7)}
+#dotNav button.on{background:var(--hot);transform:scale(1.35)}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:55;width:58px;height:58px;border-radius:50%;border:3px solid var(--black);background:var(--yellow);box-shadow:5px 5px 0 var(--black);cursor:pointer;font-size:24px;font-weight:900;opacity:0;pointer-events:none;transform:translateY(16px) rotate(-8deg);transition:.25s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#soundBtn{background:#fff;border:3px solid var(--black);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--black);font:inherit;font-size:14px}
+.nav-right{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.globe{cursor:grab;touch-action:none}
+.globe.dragging{cursor:grabbing}
+.globe-hint{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) rotate(-2deg);background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;border-radius:999px;padding:7px 16px;white-space:nowrap;z-index:4;pointer-events:none}
+#pinTip{position:absolute;z-index:6;background:#fff;color:#111;border:3px solid var(--black);border-radius:12px;box-shadow:4px 4px 0 var(--black);padding:5px 12px;font-weight:800;font-size:14px;pointer-events:none;opacity:0;transform:rotate(-2deg);transition:opacity .15s;white-space:nowrap}
+#pinTip.show{opacity:1}
+.country-tag{cursor:pointer;font:inherit}
+.country-track span{cursor:pointer}
+.country-track{animation:none;will-change:transform}
+.country-marquee{cursor:grab;touch-action:pan-y}
+.trail-star{position:fixed;z-index:50;pointer-events:none;color:var(--hot);font-size:15px;animation:trailFade .7s ease-out forwards;text-shadow:1px 1px 0 #111}
+@keyframes trailFade{to{transform:translateY(-26px) rotate(140deg) scale(.3);opacity:0}}
+.burst-star{position:absolute;z-index:7;pointer-events:none;color:var(--hot);font-size:20px;animation:burstFly .8s ease-out forwards;text-shadow:1px 1px 0 #111}
+@keyframes burstFly{to{transform:translate(var(--dx),var(--dy)) rotate(240deg) scale(.2);opacity:0}}
+.h1-letter{display:inline-block;transition:transform .18s}
+.h1-letter:hover{transform:translateY(-12px) rotate(-6deg) scale(1.12);color:var(--hot)}
+.outline .h1-letter:hover{color:var(--hot);-webkit-text-stroke:0}
+.sticker{position:absolute;z-index:8;cursor:grab;touch-action:none;filter:drop-shadow(4px 4px 0 rgba(17,17,17,.85));user-select:none;-webkit-user-select:none}
+.sticker:active{cursor:grabbing}
+.sticker svg,.sticker img{display:block;pointer-events:none}
+.logo-wrap{position:relative;display:block}
+.logo-wrap img{transition:transform .2s}
+.logo-wrap:hover img{transform:scale(1.14) rotate(-2deg)}
+.logo-wrap:after{content:attr(data-name);position:absolute;left:50%;bottom:-8px;transform:translate(-50%,100%) rotate(-2deg);background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;border-radius:999px;padding:5px 13px;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s;z-index:5}
+.logo-wrap:hover:after{opacity:1}
+.card{transform-style:preserve-3d;will-change:transform;cursor:pointer}
+.card-inner{position:relative;transition:transform .6s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
+.card .flip-hint{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-top:16px;opacity:.75}
+.quiz{background:#fff;border:3px solid var(--black);border-radius:28px;box-shadow:10px 10px 0 var(--black);padding:clamp(26px,5vw,44px);margin-top:56px}
+.quiz h3{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(26px,4vw,42px);line-height:1;margin:14px 0 10px}
+.quiz-q{font-size:20px;font-weight:800;margin:22px 0 14px}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:12px}
+.quiz-opts button{background:var(--cream);border:3px solid var(--black);border-radius:999px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--black);transition:.15s}
+.quiz-opts button:hover{background:var(--yellow);transform:translateY(-2px) rotate(-1deg)}
+.quiz-result{font-size:19px;font-weight:700;line-height:1.55;margin-top:8px}
+.quiz-result b{font-family:"Archivo Black";text-transform:uppercase}
+.acc{margin-top:44px;display:grid;gap:14px}
+.acc-item{background:#fff;border:3px solid var(--black);border-radius:20px;box-shadow:6px 6px 0 var(--black);overflow:hidden}
+.acc-item button{width:100%;text-align:left;background:none;border:0;font:inherit;font-family:"Archivo Black";text-transform:uppercase;font-size:17px;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.acc-item .acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-item .acc-body p{padding:0 24px 22px;font-size:17px;line-height:1.6;font-weight:600}
+.acc-item.open .acc-plus{transform:rotate(45deg)}
+.acc-plus{font-size:26px;transition:transform .3s;flex:none}
+.compare tbody tr{transition:background .15s;cursor:pointer}
+.compare tbody tr:hover,.compare tbody tr.pinned{background:rgba(255,212,0,.22)}
+.compare.dim-others td:not(:last-child):not(:first-child),.compare.dim-others th:not(:last-child):not(:first-child){opacity:.32}
+#graceToggle{margin-top:26px}
+.confetti{position:fixed;z-index:70;width:11px;height:15px;pointer-events:none;border:2px solid rgba(17,17,17,.65);animation:confFall var(--dur) ease-in forwards}
+@keyframes confFall{to{transform:translate(var(--dx),105vh) rotate(720deg);opacity:.15}}
+.share-row{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+#shareBtn{background:var(--yellow)}
+.quarter{cursor:pointer;transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+.funnel div{cursor:pointer;transition:.2s}
+.funnel div:hover,.funnel div.hot{background:var(--hot);color:#fff;transform:translateX(10px) rotate(-.6deg)}
+.block{transition:transform .25s}
+.block:hover{transform:translateY(-10px)}
+.wheel:focus-visible{outline:5px solid var(--hot);outline-offset:6px}
+@media(max-width:820px){#dotNav{display:none}.sticker{display:none}}
+@media(prefers-reduced-motion:reduce){.trail-star,.burst-star,.confetti{display:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/mascot-star.svg">
 </head>
 <body>
+<div id="scrollStar" aria-hidden="true"><img src="assets/mascot-star.svg" alt=""></div>
+<nav id="dotNav" aria-label="Sections"></nav>
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="ticker" aria-hidden="true"><div>Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦&nbsp;</div></div>
 
 <header class="hero">
  <div class="wrap">
-  <nav><a class="logo" href="#top"><img class="nav-star" src="assets/mascot-star.svg" alt="">TheGirlSavedByGrace</a><a class="btn" href="#waitlist">Join waitlist</a></nav>
+  <nav><a class="logo" href="#top"><img class="nav-star" src="assets/mascot-star.svg" alt="">TheGirlSavedByGrace</a><span class="nav-right"><button id="soundBtn" type="button" aria-pressed="true">Sound on</button><a class="btn" href="#waitlist">Join waitlist</a></span></nav>
   <div class="hero-grid" id="top">
    <div>
     <span class="kicker">Faith integrated care</span>
@@ -157,19 +232,23 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
     </button></div>
    </div>
    <div class="globe-wrap">
-    <div class="globe" role="img" aria-label="A globe representing global reach across 100 countries">
-     <canvas id="globeCanvas" width="520" height="520"></canvas>
+    <div class="globe" id="globeBox" role="img" aria-label="A draggable globe representing global reach across 100 countries">
+     <canvas id="globeCanvas" width="520" height="520"></canvas><span id="pinTip" role="status"></span>
     </div>
-    <span class="country-tag" style="top:2%;left:4%;transform:rotate(-4deg);background:var(--yellow)">United States</span>
-    <span class="country-tag" style="top:8%;right:0;transform:rotate(3deg)">Philippines</span>
-    <span class="country-tag" style="top:38%;left:-2%;transform:rotate(2deg);background:var(--pink)">Brazil</span>
-    <span class="country-tag" style="top:46%;right:-2%;transform:rotate(-3deg);background:var(--yellow)">Nigeria</span>
-    <span class="country-tag" style="bottom:16%;left:0;transform:rotate(3deg)">United Kingdom</span>
-    <span class="country-tag" style="bottom:8%;right:4%;transform:rotate(-2deg);background:var(--pink)">India</span>
-    <span class="country-tag" style="bottom:-2%;left:34%;transform:rotate(2deg);background:#fff">Kenya</span>
+    <span class="globe-hint">Drag the globe, tap a country</span>
+    <button type="button" class="country-tag" data-country="United States" style="top:2%;left:4%;transform:rotate(-4deg);background:var(--yellow)">United States</button>
+    <button type="button" class="country-tag" data-country="Philippines" style="top:8%;right:0;transform:rotate(3deg)">Philippines</button>
+    <button type="button" class="country-tag" data-country="Brazil" style="top:38%;left:-2%;transform:rotate(2deg);background:var(--pink)">Brazil</button>
+    <button type="button" class="country-tag" data-country="Nigeria" style="top:46%;right:-2%;transform:rotate(-3deg);background:var(--yellow)">Nigeria</button>
+    <button type="button" class="country-tag" data-country="United Kingdom" style="bottom:16%;left:0;transform:rotate(3deg)">United Kingdom</button>
+    <button type="button" class="country-tag" data-country="India" style="bottom:8%;right:4%;transform:rotate(-2deg);background:var(--pink)">India</button>
+    <button type="button" class="country-tag" data-country="Kenya" style="bottom:-2%;left:34%;transform:rotate(2deg);background:#fff">Kenya</button>
    </div>
   </div>
  </div>
+<div class="sticker" data-sticker style="right:4%;top:110px" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 200 200"><path d="M100 168C40 122 22 88 22 58c0-24 18-40 40-40 16 0 30 9 38 24 8-15 22-24 38-24 22 0 40 16 40 40 0 30-18 64-78 110Z" fill="#ff4fa3" stroke="#111" stroke-width="9"/></svg></div>
+<div class="sticker" data-sticker style="left:2%;bottom:26px" aria-hidden="true"><img src="assets/mascot-star.svg" width="72" height="72" alt=""></div>
+<div class="sticker" data-sticker style="right:38%;bottom:18px" aria-hidden="true"><svg width="76" height="60" viewBox="0 0 200 160"><ellipse cx="100" cy="96" rx="58" ry="44" fill="#fff" stroke="#111" stroke-width="8"/><path d="M58 78C34 58 30 30 44 10c22 12 34 32 36 56Z" fill="#fff" stroke="#111" stroke-width="8"/><circle cx="138" cy="62" r="24" fill="#fff" stroke="#111" stroke-width="8"/><path d="M160 62l26 8-24 12Z" fill="#ff9f1a" stroke="#111" stroke-width="6"/><circle cx="144" cy="56" r="5" fill="#111"/><path d="M52 128l-34 18 40 4Z" fill="#bfe3ff" stroke="#111" stroke-width="7"/></svg></div>
 </header>
 
 <section class="stats"><div class="wrap reveal">
@@ -220,6 +299,12 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
   <article class="card"><h3>Standard</h3><p>Structured support and community based therapy. Group therapy, personalized workshops, Christian wellness resources. Most choose this as regular rhythm.</p></article>
   <article class="card"><h3>Premium</h3><p>Personalized professional support with comprehensive care. One on one therapy, personalized care plans, priority bookings plus exclusive content. For those who need dedicated time.</p></article>
  </div>
+ <div class="quiz" id="quizBox">
+  <span class="kicker">Find your path</span>
+  <h3>Which tier fits you?</h3>
+  <div id="quizBody"></div>
+ </div>
+
 </div></section>
 
 <section class="editorial"><div class="wrap reveal">
@@ -231,6 +316,13 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
   <p>Behind it stand faith leaders and technology builders who believe in faith integrated care, with a combined reach over six hundred fifty million. The reach so far is global: 200,000+ people impacted across 100 countries.</p>
   <p>Faith based. Clinically supervised. That is the whole design, and it is why the waitlist exists: early access, community updates, and a place in line as each tier opens.</p>
  </div>
+ <div class="acc" id="accBox">
+  <div class="acc-item"><button type="button" aria-expanded="false">What are the three tiers?<span class="acc-plus">+</span></button><div class="acc-body"><p>Freemium opens the door with community, basic support, and faith content. Standard goes deeper with group therapy, workshops, and Christian wellness. Premium brings one-on-one, personalized care with priority bookings.</p></div></div>
+  <div class="acc-item"><button type="button" aria-expanded="false">Who is behind it?<span class="acc-plus">+</span></button><div class="acc-body"><p>Behind it stand faith leaders and technology builders who believe in faith integrated care, with a combined reach over six hundred fifty million.</p></div></div>
+  <div class="acc-item"><button type="button" aria-expanded="false">How far has it reached?<span class="acc-plus">+</span></button><div class="acc-body"><p>The reach so far is global: 200,000+ people impacted across 100 countries.</p></div></div>
+  <div class="acc-item"><button type="button" aria-expanded="false">What does the waitlist get me?<span class="acc-plus">+</span></button><div class="acc-body"><p>Join the waitlist, early access, community updates. Faith based, clinically supervised. No spam.</p></div></div>
+ </div>
+
 </div></section>
 
 <section class="compare"><div class="wrap reveal">
@@ -246,7 +338,8 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
    <tr><td>holistic approach</td><td class="mark">×</td><td class="mark">✓</td><td class="mark">×</td><td class="mark">✓</td></tr>
   </tbody>
  </table></div>
- <p class="legend">✓ Included. × Not included.</p>
+ <p class="legend">✓ Included. × Not included. Tap a row to pin it.</p>
+ <button class="btn light" id="graceToggle" type="button" aria-pressed="false">Highlight TheGirlSavedByGrace</button>
 </div></section>
 
 <section class="money"><div class="wrap reveal">
@@ -280,6 +373,7 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
    <button class="btn" type="submit">Join waitlist</button>
   </form>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <div class="share-row"><button class="btn" id="shareBtn" type="button">Copy the link, share the grace</button><span class="msg" id="shareMsg" role="status" aria-live="polite" style="margin:0"></span></div>
  </div>
 </div></section>
 
@@ -392,12 +486,15 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
   if(!star)return;
   var lines=['You are not alone.','One teenager, at a time.','Grace looks good on you.','Keep going.','You are loved.','100 countries, one family.'];
   var i=0,ctx=null,timer=null;
-  function chime(base){
+  window.__soundOn=true;
+  function chime(base,fast){
+    if(!window.__soundOn)return;
     try{
       ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
       if(ctx.state==='suspended')ctx.resume();
-      [0,4,7,12].forEach(function(step,n){
-        var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+n*0.07;
+      [0,4,7,12,16,19].forEach(function(step,n){
+        if(!fast&&n>3)return;
+        var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+n*(fast?0.045:0.07);
         o.type='sine';o.frequency.value=base*Math.pow(2,step/12);
         g.gain.setValueAtTime(0.0001,t);
         g.gain.exponentialRampToValueAtTime(0.16,t+0.02);
@@ -406,60 +503,576 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
       });
     }catch(e){}
   }
-  function sparkles(){
-    for(var n=0;n<10;n++){
+  window.__chime=chime;
+  window.__tick=function(){
+    if(!window.__soundOn||!ctx)return;
+    try{var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+      o.type='triangle';o.frequency.value=1180;
+      g.gain.setValueAtTime(0.05,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+      o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.1);}catch(e){}
+  };
+  function sparkles(big){
+    var count=big?26:10;
+    for(var n=0;n<count;n++){
       var sp=document.createElement('span');sp.className='sparkle';
-      var a=Math.random()*Math.PI*2,d=70+Math.random()*70;
+      var a=Math.random()*Math.PI*2,d=(big?110:70)+Math.random()*80;
       sp.style.left='46%';sp.style.top='42%';
       sp.style.setProperty('--dx',Math.cos(a)*d+'px');
       sp.style.setProperty('--dy',Math.sin(a)*d+'px');
       if(n%3===0)sp.style.background='#7fc4ff';else if(n%3===1)sp.style.background='#fff';
-      star.appendChild(sp);setTimeout(function(el){el.remove()},850,sp);
+      star.appendChild(sp);setTimeout(function(el){el.remove()},900,sp);
     }
   }
+  window.__starSparkles=sparkles;
+  function say(text,ms){
+    bubble.textContent=text;bubble.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){bubble.classList.remove('show')},ms||2200);
+  }
+  window.__starSay=say;
   star.addEventListener('click',function(){
-    bubble.textContent=lines[i%lines.length];i++;
-    bubble.classList.add('show');
-    clearTimeout(timer);timer=setTimeout(function(){bubble.classList.remove('show')},2200);
-    chime(660+((i%4)*55));sparkles();
+    say(lines[i%lines.length]);i++;
+    chime(660+((i%4)*55));sparkles(false);
   });
-  star.addEventListener('mouseenter',function(){bubble.textContent='Tap me';bubble.classList.add('show')});
+  star.addEventListener('dblclick',function(ev){
+    ev.preventDefault();
+    say('Celebration mode. You are so loved.',3000);
+    chime(880,true);sparkles(true);
+    if(window.__confetti)window.__confetti(90);
+  });
+  star.addEventListener('mouseenter',function(){bubble.textContent='Tap me, double tap to celebrate';bubble.classList.add('show')});
   star.addEventListener('mouseleave',function(){bubble.classList.remove('show')});
   var form=document.querySelector('form');
   if(form)form.addEventListener('submit',function(){chime(523)});
+  var hour=new Date().getHours();
+  var greet=hour<12?'Good morning. You are not alone.':(hour<18?'Good afternoon. You are not alone.':'Good evening. You are not alone.');
+  setTimeout(function(){say(greet,3200)},900);
 })();
 </script>
 
 <script>
 (function(){
   var c=document.getElementById('globeCanvas');if(!c)return;
+  var box=document.getElementById('globeBox'),tip=document.getElementById('pinTip');
   var ctx=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=W*0.46;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pts=[];
   for(var lat=-75;lat<=75;lat+=7.5){var n=Math.max(6,Math.round(36*Math.cos(lat*Math.PI/180)));
     for(var k=0;k<n;k++){pts.push({lat:lat*Math.PI/180,lon:(k/n)*Math.PI*2});}}
-  var pins=[[0.7,-1.7],[0.25,2.1],[0.9,0.0],[-0.55,-0.95],[0.85,-1.85],[0.23,1.8],[1.0,1.4],[0.3,-1.35],[-0.52,0.43],[0.86,0.26],[-0.18,-0.9],[0.16,0.14],[0.89,0.18],[-0.44,2.35],[0.4,-1.78],[0.36,1.35],[0.64,2.44],[0.0,0.65]];
-  var rot=0,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function draw(){
+  var names=["United States","Philippines","United Kingdom","Uruguay","Canada","Singapore","Russia","Jamaica","South Africa","Czechia","Brazil","Nigeria","Germany","Australia","Mexico","India","Japan","Kenya"];
+  var coords=[[0.7,-1.7],[0.25,2.1],[0.9,0.0],[-0.55,-0.95],[0.85,-1.85],[0.23,1.8],[1.0,1.4],[0.3,-1.35],[-0.52,0.43],[0.86,0.26],[-0.18,-0.9],[0.16,0.14],[0.89,0.18],[-0.44,2.35],[0.4,-1.78],[0.36,1.35],[0.64,2.44],[0.0,0.65]];
+  var pins=coords.map(function(p,i){return{lat:p[0],lon:p[1],name:names[i],sx:0,sy:0,front:false};});
+  var rot=0,tilt=0.18,vel=0,dragging=false,lastX=0,lastY=0,lastMove=0,idleSince=Date.now();
+  var visible=true,pulseName=null,pulseUntil=0,targetRot=null;
+  function project(lat,lon){
+    var x=Math.cos(lat)*Math.sin(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon);
+    var y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);
+    return{x:x,y:y2,z:z2};
+  }
+  function draw(now){
     ctx.clearRect(0,0,W,H);
     ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle='#bfe3ff';ctx.fill();
     ctx.lineWidth=7;ctx.strokeStyle='#111';ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,R-3,0,7);ctx.clip();
     pts.forEach(function(p){
-      var lon=p.lon+rot,x=Math.cos(p.lat)*Math.sin(lon),y=Math.sin(p.lat),z=Math.cos(p.lat)*Math.cos(lon);
-      if(z<0.12)return;
-      ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,3.4,0,7);
-      ctx.fillStyle='rgba(17,17,17,'+(0.25+z*0.65)+')';ctx.fill();
+      var q=project(p.lat,p.lon+rot);
+      if(q.z<0.1)return;
+      ctx.beginPath();ctx.arc(cx+q.x*R,cy-q.y*R,3.4,0,7);
+      ctx.fillStyle='rgba(17,17,17,'+(0.22+q.z*0.68)+')';ctx.fill();
     });
     pins.forEach(function(p){
-      var lon=p[1]+rot,x=Math.cos(p[0])*Math.sin(lon),y=Math.sin(p[0]),z=Math.cos(p[0])*Math.cos(lon);
-      if(z<0.25)return;
-      ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,8,0,7);
-      ctx.fillStyle='#ff4fa3';ctx.fill();ctx.lineWidth=3.5;ctx.strokeStyle='#111';ctx.stroke();
-      ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,2.6,0,7);ctx.fillStyle='#fff';ctx.fill();
+      var q=project(p.lat,p.lon+rot);
+      p.sx=cx+q.x*R;p.sy=cy-q.y*R;p.front=q.z>0.22;
+      if(!p.front)return;
+      var pulsing=(p.name===pulseName&&now<pulseUntil);
+      var r=pulsing?11+5*Math.sin(now/90):8;
+      if(pulsing){ctx.beginPath();ctx.arc(p.sx,p.sy,r+13+6*Math.sin(now/90),0,7);
+        ctx.lineWidth=4;ctx.strokeStyle='#ff4fa3';ctx.stroke();}
+      ctx.beginPath();ctx.arc(p.sx,p.sy,r,0,7);
+      ctx.fillStyle=pulsing?'#ffd400':'#ff4fa3';ctx.fill();
+      ctx.lineWidth=3.5;ctx.strokeStyle='#111';ctx.stroke();
+      ctx.beginPath();ctx.arc(p.sx,p.sy,2.6,0,7);ctx.fillStyle='#fff';ctx.fill();
     });
-    rot+=0.006;
-    if(!reduced)requestAnimationFrame(draw);
+    ctx.restore();
   }
-  draw();
+  function frame(now){
+    if(visible){
+      if(targetRot!==null&&!dragging){
+        var diff=((targetRot-rot+Math.PI*3)%(Math.PI*2))-Math.PI;
+        rot+=diff*0.09;
+        if(Math.abs(diff)<0.01)targetRot=null;
+      }else if(!dragging){
+        if(Math.abs(vel)>0.0004){rot+=vel;vel*=0.94;idleSince=now;}
+        else if(!reduced&&now-idleSince>3000){rot+=0.005;}
+      }
+      draw(now);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(c);
+  }
+  function pos(ev){var r=c.getBoundingClientRect();
+    return{x:(ev.clientX-r.left)/r.width*W,y:(ev.clientY-r.top)/r.height*H,
+           px:ev.clientX-r.left,py:ev.clientY-r.top,rect:r};}
+  c.style.touchAction='none';
+  box.addEventListener('pointerdown',function(ev){
+    dragging=true;targetRot=null;vel=0;lastX=ev.clientX;lastY=ev.clientY;lastMove=performance.now();
+    box.classList.add('dragging');
+    try{box.setPointerCapture(ev.pointerId);}catch(e){}
+  });
+  box.addEventListener('pointermove',function(ev){
+    if(dragging){
+      var now=performance.now(),dt=Math.max(now-lastMove,1);
+      var dx=ev.clientX-lastX,dy=ev.clientY-lastY;
+      rot+=dx*0.009;
+      tilt=Math.max(-0.65,Math.min(0.75,tilt+dy*0.005));
+      vel=dx*0.009*(16/dt);
+      lastX=ev.clientX;lastY=ev.clientY;lastMove=now;idleSince=now;
+      tip.classList.remove('show');
+    }else if(ev.pointerType==='mouse'){
+      var p=pos(ev),best=null,bd=34;
+      pins.forEach(function(pin){
+        if(!pin.front)return;
+        var d=Math.hypot(pin.sx-p.x,pin.sy-p.y);
+        if(d<bd){bd=d;best=pin;}
+      });
+      if(best){
+        tip.textContent=best.name;
+        tip.style.left=(best.sx/W*p.rect.width+14)+'px';
+        tip.style.top=(best.sy/H*p.rect.height-16)+'px';
+        tip.classList.add('show');
+      }else tip.classList.remove('show');
+    }
+  });
+  function endDrag(){
+    if(!dragging)return;
+    dragging=false;box.classList.remove('dragging');idleSince=Date.now();
+    if(Math.abs(vel)>0.09)vel=0.09*Math.sign(vel);
+  }
+  box.addEventListener('pointerup',endDrag);
+  box.addEventListener('pointercancel',endDrag);
+  box.addEventListener('pointerleave',function(){tip.classList.remove('show');});
+  window.__globeGo=function(name){
+    var pin=null;
+    pins.forEach(function(p){if(p.name===name)pin=p;});
+    if(!pin)return;
+    pulseName=name;pulseUntil=performance.now()+2600;
+    targetRot=-pin.lon;vel=0;idleSince=Date.now();
+    var r=c.getBoundingClientRect();
+    tip.textContent=name;
+    tip.style.left=(r.width*0.5+16)+'px';tip.style.top=(r.height*0.3)+'px';
+    tip.classList.add('show');
+    setTimeout(function(){tip.classList.remove('show');},2600);
+  };
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  function $(sel,root){return (root||document).querySelector(sel);}
+  function $$(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+  function throttle(fn,ms){var last=0;return function(ev){var now=Date.now();if(now-last<ms)return;last=now;fn(ev);};}
+
+  /* confetti (shared) */
+  window.__confetti=function(count){
+    if(reduced)return;
+    var colors=["#ffd400","#ff7eb6","#ff4fa3","#bfe3ff","#37d67a","#fff"];
+    for(var i=0;i<(count||60);i++){
+      var el=document.createElement("span");el.className="confetti";
+      el.style.left=(Math.random()*100)+"vw";el.style.top="-24px";
+      el.style.background=colors[i%colors.length];
+      el.style.setProperty("--dx",(Math.random()*240-120)+"px");
+      el.style.setProperty("--dur",(1.6+Math.random()*1.4)+"s");
+      el.style.transform="rotate("+(Math.random()*360)+"deg)";
+      document.body.appendChild(el);
+      setTimeout(function(e){e.remove();},3400,el);
+    }
+  };
+
+  /* 1 cursor sparkle trail */
+  if(finePointer&&!reduced){
+    document.addEventListener("pointermove",throttle(function(ev){
+      var el=document.createElement("span");el.className="trail-star";el.textContent="✦";
+      el.style.left=(ev.clientX-6)+"px";el.style.top=(ev.clientY-8)+"px";
+      el.style.color=["#ff4fa3","#ffd400","#2f7fd0"][Math.floor(Math.random()*3)];
+      document.body.appendChild(el);
+      setTimeout(function(){el.remove();},720);
+    },55),{passive:true});
+  }
+
+  /* 2 magnetic buttons + hover tick */
+  if(finePointer&&!reduced){
+    $$(".btn").forEach(function(btn){
+      btn.addEventListener("pointermove",function(ev){
+        var r=btn.getBoundingClientRect();
+        var dx=(ev.clientX-(r.left+r.width/2))/r.width, dy=(ev.clientY-(r.top+r.height/2))/r.height;
+        btn.style.transform="translate("+(dx*10)+"px,"+(dy*8-2)+"px) rotate(-1deg)";
+      });
+      btn.addEventListener("pointerleave",function(){btn.style.transform="";});
+      btn.addEventListener("mouseenter",function(){if(window.__tick)window.__tick();});
+    });
+  }
+
+  /* 3+4 tier cards: 3D tilt and click to flip */
+  var tierBacks=[
+    "Community, basic support, faith content. Entry as exploration.",
+    "Group therapy, personalized workshops, Christian wellness resources.",
+    "One on one therapy, personalized care plans, priority bookings plus exclusive content."
+  ];
+  $$(".cards .card").forEach(function(card,idx){
+    var inner=document.createElement("div");inner.className="card-inner";
+    var front=document.createElement("div");front.className="card-face";
+    while(card.firstChild)front.appendChild(card.firstChild);
+    var hint=document.createElement("p");hint.className="flip-hint";hint.textContent="Tap to flip";
+    front.appendChild(hint);
+    var back=document.createElement("div");back.className="card-face card-back";
+    var h=document.createElement("h3");h.textContent=front.querySelector("h3").textContent;
+    var p=document.createElement("p");p.textContent=tierBacks[idx]||"";
+    var hint2=document.createElement("p");hint2.className="flip-hint";hint2.textContent="Tap to flip back";
+    back.appendChild(h);back.appendChild(p);back.appendChild(hint2);
+    inner.appendChild(front);inner.appendChild(back);card.appendChild(inner);
+    card.setAttribute("tabindex","0");card.setAttribute("role","button");
+    card.setAttribute("aria-label",h.textContent+" card, tap to flip");
+    function flip(){card.classList.toggle("flipped");if(window.__tick)window.__tick();}
+    card.addEventListener("click",flip);
+    card.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();flip();}});
+    if(finePointer&&!reduced){
+      card.addEventListener("pointermove",function(ev){
+        var r=card.getBoundingClientRect();
+        var dx=(ev.clientX-r.left)/r.width-0.5, dy=(ev.clientY-r.top)/r.height-0.5;
+        card.style.transform="perspective(800px) rotateY("+(dx*10)+"deg) rotateX("+(-dy*10)+"deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave",function(){card.style.transform="";});
+    }
+  });
+
+  /* 5 logo hover pop with name tooltip */
+  $$(".logopanel img").forEach(function(img){
+    var wrap=document.createElement("span");wrap.className="logo-wrap";
+    wrap.setAttribute("data-name",img.getAttribute("alt")||"");
+    img.parentNode.insertBefore(wrap,img);wrap.appendChild(img);
+  });
+
+  /* 6+7 comparison rows pin + highlight toggle */
+  $$(".compare tbody tr").forEach(function(row){
+    row.addEventListener("click",function(){
+      var was=row.classList.contains("pinned");
+      $$(".compare tbody tr").forEach(function(r){r.classList.remove("pinned");});
+      if(!was)row.classList.add("pinned");
+    });
+  });
+  var graceToggle=$("#graceToggle"),compareSec=$(".compare");
+  if(graceToggle&&compareSec){
+    graceToggle.addEventListener("click",function(){
+      var on=compareSec.classList.toggle("dim-others");
+      graceToggle.setAttribute("aria-pressed",String(on));
+      graceToggle.textContent=on?"Show every platform":"Highlight TheGirlSavedByGrace";
+      if(window.__tick)window.__tick();
+    });
+  }
+
+  /* 8 tier finder quiz */
+  var quizBody=$("#quizBody");
+  var questions=[
+    {q:"Where do you want to start?",opts:[["Just exploring, with community",0],["A regular rhythm of support",1],["Dedicated time, one on one",2]]},
+    {q:"What sounds most like you right now?",opts:[["Faith content and basic support",0],["Group therapy and workshops",1],["A personalized care plan",2]]},
+    {q:"How much structure do you want?",opts:[["Light, at my own pace",0],["Structured, with a group",1],["Comprehensive, priority bookings",2]]}
+  ];
+  var results=[
+    ["Freemium","Starting point to explore and connect in a Christian environment. Community support, basic resources, faith based content."],
+    ["Standard","Structured support and community based therapy. Group therapy, personalized workshops, Christian wellness resources."],
+    ["Premium","Personalized professional support with comprehensive care. One on one therapy, personalized care plans, priority bookings plus exclusive content."]
+  ];
+  function renderQuiz(step,scores){
+    if(!quizBody)return;
+    quizBody.innerHTML="";
+    if(step>=questions.length){
+      var best=0;
+      scores.forEach(function(v,i){if(v>scores[best])best=i;});
+      var p=document.createElement("p");p.className="quiz-result";
+      p.innerHTML="Your path looks like <b></b>. ";
+      p.querySelector("b").textContent=results[best][0];
+      p.appendChild(document.createTextNode(results[best][1]));
+      var row=document.createElement("div");row.className="quiz-opts";row.style.marginTop="20px";
+      var join=document.createElement("a");join.className="btn";join.href="#waitlist";join.textContent="Join the waitlist";
+      var again=document.createElement("button");again.type="button";again.textContent="Take it again";
+      again.addEventListener("click",function(){renderQuiz(0,[0,0,0]);});
+      row.appendChild(join);row.appendChild(again);
+      quizBody.appendChild(p);quizBody.appendChild(row);
+      if(window.__confetti)window.__confetti(36);
+      if(window.__chime)window.__chime(784);
+      return;
+    }
+    var q=document.createElement("p");q.className="quiz-q";
+    q.textContent=(step+1)+" of "+questions.length+". "+questions[step].q;
+    var opts=document.createElement("div");opts.className="quiz-opts";
+    questions[step].opts.forEach(function(opt){
+      var b=document.createElement("button");b.type="button";b.textContent=opt[0];
+      b.addEventListener("click",function(){
+        scores[opt[1]]++;
+        if(window.__tick)window.__tick();
+        renderQuiz(step+1,scores);
+      });
+      opts.appendChild(b);
+    });
+    quizBody.appendChild(q);quizBody.appendChild(opts);
+  }
+  renderQuiz(0,[0,0,0]);
+
+  /* 9 confetti on waitlist success */
+  var waitForm=$("#waitForm"),msg=$("#msg");
+  if(waitForm){
+    waitForm.addEventListener("submit",function(){
+      setTimeout(function(){
+        if(msg&&msg.classList.contains("ok")){
+          if(window.__confetti)window.__confetti(110);
+          if(window.__starSay)window.__starSay("You are in. Welcome to the family.",3200);
+        }
+      },30);
+    });
+  }
+
+  /* 10 sound toggle */
+  var soundBtn=$("#soundBtn");
+  if(soundBtn){
+    soundBtn.addEventListener("click",function(){
+      window.__soundOn=!window.__soundOn;
+      soundBtn.textContent=window.__soundOn?"Sound on":"Sound off";
+      soundBtn.setAttribute("aria-pressed",String(window.__soundOn));
+      if(window.__soundOn&&window.__chime)window.__chime(880);
+    });
+  }
+
+  /* 11 scroll progress star + 12 back to top */
+  var scrollStar=$("#scrollStar"),toTop=$("#toTop");
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var pct=max>0?Math.min(window.scrollY/max,1):0;
+    if(scrollStar)scrollStar.style.width=(pct*100)+"%";
+    if(toTop)toTop.classList.toggle("show",window.scrollY>700);
+  }
+  document.addEventListener("scroll",throttle(onScroll,30),{passive:true});
+  onScroll();
+  if(toTop)toTop.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+    if(window.__chime)window.__chime(988);
+  });
+
+  /* 13 headline letters bounce on hover */
+  var h1=$(".hero h1");
+  if(h1&&!reduced){
+    (function wrapLetters(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if(child.nodeType===3){
+          var frag=document.createDocumentFragment();
+          child.textContent.split("").forEach(function(ch){
+            if(ch===" "){frag.appendChild(document.createTextNode(" "));return;}
+            var sp=document.createElement("span");sp.className="h1-letter";sp.textContent=ch;
+            frag.appendChild(sp);
+          });
+          node.replaceChild(frag,child);
+        }else if(child.nodeType===1&&child.tagName!=="BR"){wrapLetters(child);}
+      });
+    })(h1);
+  }
+
+  /* 14 draggable hero stickers */
+  $$("[data-sticker]").forEach(function(st){
+    st.addEventListener("pointerdown",function(ev){
+      ev.preventDefault();
+      var hero=$(".hero"),hr=hero.getBoundingClientRect(),r=st.getBoundingClientRect();
+      var offX=ev.clientX-r.left,offY=ev.clientY-r.top;
+      st.style.left=(r.left-hr.left)+"px";st.style.top=(r.top-hr.top)+"px";
+      st.style.right="auto";st.style.bottom="auto";st.style.zIndex=20;
+      try{st.setPointerCapture(ev.pointerId);}catch(e){}
+      function move(e2){
+        var x=e2.clientX-hr.left-offX,y=e2.clientY-hr.top-offY;
+        x=Math.max(0,Math.min(x,hr.width-r.width));
+        y=Math.max(0,Math.min(y,hr.height-r.height));
+        st.style.left=x+"px";st.style.top=y+"px";
+      }
+      function up(){
+        st.removeEventListener("pointermove",move);
+        st.removeEventListener("pointerup",up);
+        st.removeEventListener("pointercancel",up);
+        if(window.__tick)window.__tick();
+      }
+      st.addEventListener("pointermove",move);
+      st.addEventListener("pointerup",up);
+      st.addEventListener("pointercancel",up);
+    });
+  });
+
+  /* 15 country tag and marquee chip tap: globe spins to that country */
+  function countryTap(name){
+    if(window.__globeGo)window.__globeGo(name);
+    if(window.__starSay)window.__starSay(name+". One family, 100 countries.",2400);
+    if(window.__chime)window.__chime(740);
+    var box=$("#globeBox");
+    if(box&&window.scrollY>box.getBoundingClientRect().top+window.scrollY+400){
+      box.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+    }
+  }
+  $$(".country-tag").forEach(function(tag){
+    tag.addEventListener("click",function(){countryTap(tag.getAttribute("data-country"));});
+  });
+
+  /* 16 country marquee: JS drift, pause on hover, drag to scrub */
+  var marquee=$(".country-marquee"),track=$(".country-track");
+  if(marquee&&track){
+    var offset=0,paused=false,draggingM=false,lastMX=0,movedM=0,half=0;
+    function measure(){half=track.scrollWidth/2;}
+    measure();window.addEventListener("resize",measure);
+    (function drift(){
+      if(!paused&&!draggingM&&!reduced&&half>0){
+        offset-=0.7;
+        if(-offset>=half)offset+=half;
+        track.style.transform="translateX("+offset+"px)";
+      }
+      requestAnimationFrame(drift);
+    })();
+    marquee.addEventListener("mouseenter",function(){paused=true;});
+    marquee.addEventListener("mouseleave",function(){paused=false;});
+    marquee.addEventListener("pointerdown",function(ev){
+      draggingM=true;movedM=0;lastMX=ev.clientX;
+    });
+    marquee.addEventListener("pointermove",function(ev){
+      if(!draggingM)return;
+      var dx=ev.clientX-lastMX;lastMX=ev.clientX;movedM+=Math.abs(dx);
+      offset+=dx;
+      if(half>0){while(-offset>=half)offset+=half;while(offset>0)offset-=half;}
+      track.style.transform="translateX("+offset+"px)";
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(t){
+      marquee.addEventListener(t,function(){draggingM=false;});
+    });
+    $$("span",track).forEach(function(chip){
+      chip.addEventListener("click",function(){
+        if(movedM>8)return;
+        countryTap(chip.textContent.trim());
+      });
+    });
+  }
+
+  /* 17 share / copy link */
+  var shareBtn=$("#shareBtn"),shareMsg=$("#shareMsg");
+  if(shareBtn){
+    shareBtn.addEventListener("click",function(){
+      var url=window.location.href.split("#")[0];
+      function done(ok){
+        shareMsg.textContent=ok?"Link copied. Send it to a friend.":"Copy this link: "+url;
+        if(ok&&window.__confetti)window.__confetti(30);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){done(true);},function(){fallback();});
+      }else fallback();
+      function fallback(){
+        try{
+          var ta=document.createElement("textarea");ta.value=url;
+          ta.style.position="fixed";ta.style.opacity="0";
+          document.body.appendChild(ta);ta.select();
+          var ok=document.execCommand("copy");ta.remove();done(ok);
+        }catch(e){done(false);}
+      }
+    });
+  }
+
+  /* 18 keyboard arrows spin the tier wheel */
+  var wheel=$("#wheel"),spinBtn=$("#spinBtn");
+  if(wheel&&spinBtn){
+    wheel.setAttribute("tabindex","0");
+    wheel.setAttribute("role","group");
+    wheel.setAttribute("aria-label","Tier wheel. Use left and right arrow keys to spin.");
+    wheel.addEventListener("keydown",function(ev){
+      if(ev.key==="ArrowRight"||ev.key==="ArrowDown"){ev.preventDefault();spinBtn.click();}
+      else if(ev.key==="ArrowLeft"||ev.key==="ArrowUp"){
+        ev.preventDefault();
+        var btns=$$("button[data-tier]",wheel),cur=0;
+        btns.forEach(function(b){if(b.getAttribute("aria-pressed")==="true")cur=Number(b.getAttribute("data-tier"));});
+        btns[(cur+2)%3].click();
+      }
+    });
+  }
+
+  /* 19 hero click star burst */
+  var hero=$(".hero");
+  if(hero&&!reduced){
+    hero.addEventListener("click",function(ev){
+      if(ev.target.closest("a,button,input,.sticker,.globe,.country-tag"))return;
+      var hr=hero.getBoundingClientRect();
+      for(var i=0;i<9;i++){
+        var el=document.createElement("span");el.className="burst-star";el.textContent="✦";
+        el.style.left=(ev.clientX-hr.left-8)+"px";el.style.top=(ev.clientY-hr.top-10)+"px";
+        var a=Math.random()*Math.PI*2,d=44+Math.random()*64;
+        el.style.setProperty("--dx",Math.cos(a)*d+"px");
+        el.style.setProperty("--dy",Math.sin(a)*d+"px");
+        el.style.color=["#ff4fa3","#fff","#2f7fd0"][i%3];
+        hero.appendChild(el);
+        setTimeout(function(e){e.remove();},850,el);
+      }
+      if(window.__tick)window.__tick();
+    });
+  }
+
+  /* 20 section progress dots */
+  var dotNav=$("#dotNav");
+  var sections=$$("header.hero, section.stats, section.backed, section.tiers, section.editorial, section.compare, section.money, section.wait");
+  var labels=["Top","Global reach","Backed","Tiers","The idea","Landscape","Model","Waitlist"];
+  if(dotNav&&sections.length){
+    sections.forEach(function(sec,i){
+      if(!sec.id)sec.id="sec-"+i;
+      var b=document.createElement("button");b.type="button";
+      b.setAttribute("aria-label","Go to "+labels[i]);
+      b.title=labels[i];
+      b.addEventListener("click",function(){
+        sec.scrollIntoView({behavior:reduced?"auto":"smooth"});
+      });
+      dotNav.appendChild(b);
+    });
+    var dots=$$("button",dotNav);
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            var idx=sections.indexOf(e.target);
+            dots.forEach(function(d,i){d.classList.toggle("on",i===idx);});
+          }
+        });
+      },{rootMargin:"-40% 0px -50% 0px"});
+      sections.forEach(function(sec){io.observe(sec);});
+    }
+  }
+
+  /* 21 accordion */
+  $$(".acc-item").forEach(function(item){
+    var btn=$("button",item),body=$(".acc-body",item);
+    btn.addEventListener("click",function(){
+      var open=item.classList.toggle("open");
+      btn.setAttribute("aria-expanded",String(open));
+      body.style.maxHeight=open?body.scrollHeight+"px":"0";
+      if(window.__tick)window.__tick();
+    });
+  });
+
+  /* 22 quarter circle spins on tap, funnel rows light up */
+  var quarter=$(".quarter"),qAngle=0;
+  if(quarter){
+    quarter.setAttribute("tabindex","0");quarter.setAttribute("role","button");
+    quarter.setAttribute("aria-label","One quarter of users. Tap to spin.");
+    function spinQ(){qAngle+=90;quarter.style.transform="rotate("+qAngle+"deg)";if(window.__chime)window.__chime(587);}
+    quarter.addEventListener("click",spinQ);
+    quarter.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();spinQ();}});
+  }
+  $$(".funnel div").forEach(function(row){
+    row.addEventListener("click",function(){
+      $$(".funnel div").forEach(function(r){r.classList.remove("hot");});
+      row.classList.add("hot");
+      if(window.__tick)window.__tick();
+    });
+  });
 })();
 </script>
 </body>
