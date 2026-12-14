@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheGirlSavedByGrace</title>
+<meta name="description" content="TheGirlSavedByGrace. One teenager, at a time. An AI powered platform connecting Christian therapists with teenagers facing mental health challenges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#FDCB40; --sun-soft:#FFE9A8; --sun-pale:#FFF3D1;
+  --flame:#FD4401; --flame-deep:#C22E00; --peach:#FFB59A; --peach-soft:#FFE3D6;
+  --cream:#FFF8EA; --paper:#FFFCF4; --ink:#2B1608; --ink-soft:#5A4030;
+  --sage:#7A9B6D; --sky:#BFE3DD;
+  --radius:28px;
+  --shadow:0 18px 40px rgba(90,45,5,.16);
+  --shadow-sm:0 8px 22px rgba(90,45,5,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--sun)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flame-deep);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1.1rem;z-index:99;border-radius:0 0 14px 0;font-weight:800}
+.skip:focus{left:0}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.02;letter-spacing:-.015em;font-weight:900}
+h2{font-size:clamp(2.1rem,5vw,3.6rem)}
+.eyebrow{display:inline-block;font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;background:var(--ink);color:var(--sun);padding:.42rem 1rem;border-radius:999px;transform:rotate(-2deg)}
+.hand{font-family:"Caveat",cursive;font-weight:700}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--ink-soft);max-width:56ch}
+section{padding:clamp(64px,9vw,118px) 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--flame-deep);color:#fff;font-weight:900;font-size:1.02rem;text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:.85rem 1.7rem;box-shadow:4px 5px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translate(-1px,-2px) rotate(-.6deg);box-shadow:6px 8px 0 var(--ink)}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px) rotate(var(--tilt,0deg));transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}
+
+/* header */
+header{position:sticky;top:14px;z-index:50;padding:0 clamp(14px,4vw,40px)}
+.nav{max-width:1220px;margin:0 auto;background:rgba(255,252,244,.94);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 5px 0 rgba(43,22,8,.9);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .7rem .55rem 1.15rem;transform:rotate(-.4deg)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Fraunces",serif;font-weight:900;font-size:clamp(.92rem,2.6vw,1.22rem);letter-spacing:-.02em;white-space:nowrap}
+.brand svg{flex:none}
+.nav-links{display:flex;gap:1.4rem;font-weight:800;font-size:.95rem}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--flame-deep);text-decoration:underline wavy var(--sun) 2px;text-underline-offset:5px}
+.nav .btn{padding:.55rem 1.2rem;font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1100px 620px at 82% -10%,var(--sun-soft) 0,transparent 60%),linear-gradient(180deg,var(--sun-pale),var(--cream) 82%);padding-top:clamp(48px,7vw,84px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.55rem,6.4vw,5.1rem);overflow-wrap:break-word;margin:1.1rem 0 .4rem}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 94%,transparent 94%);padding:0 .08em}
+.hero .tagline{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--flame-deep);transform:rotate(-2deg);display:inline-block;margin:.2rem 0 1rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.9rem;align-items:center}
+.hero-note{font-weight:800;color:var(--ink-soft);font-size:.95rem}
+.stat-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.stat{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:.8rem 1.15rem;box-shadow:4px 5px 0 rgba(43,22,8,.85)}
+.stat:nth-child(1){transform:rotate(-2deg)}
+.stat:nth-child(2){transform:rotate(1.6deg);background:var(--peach-soft)}
+.stat b{font-family:"Fraunces",serif;font-size:1.45rem;display:block;line-height:1.05}
+.stat span{font-size:.86rem;font-weight:800;color:var(--ink-soft)}
+.hero-art{position:relative}
+.scene-card{background:linear-gradient(180deg,#FFF0BC,#FFE0C2);border:3px solid var(--ink);border-radius:36px;box-shadow:8px 10px 0 rgba(43,22,8,.9);padding:clamp(14px,3vw,26px);transform:rotate(2deg)}
+.sticker{position:absolute;background:var(--flame);color:#fff;font-weight:900;border:3px solid var(--ink);border-radius:999px;padding:.5rem 1.05rem;box-shadow:3px 4px 0 var(--ink);transform:rotate(-6deg);z-index:2;font-size:.95rem}
+.sticker.s1{top:-16px;left:-8px}
+.sticker.s2{bottom:22px;right:-10px;background:var(--paper);color:var(--ink);transform:rotate(4deg)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:560px}}
+
+/* marquee */
+.marquee{background:var(--flame);color:#fff;border-block:3px solid var(--ink);transform:rotate(-1.1deg) scale(1.02);overflow:hidden;padding:.75rem 0;font-weight:900;letter-spacing:.02em}
+.marquee-track{display:flex;gap:2.6rem;white-space:nowrap;width:max-content;animation:slide 30s linear infinite}
+.marquee-track span{display:inline-flex;gap:2.6rem;align-items:center}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* global reach */
+.reach-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:center}
+.globe-card{background:var(--sky);border:3px solid var(--ink);border-radius:36px;box-shadow:8px 10px 0 rgba(43,22,8,.9);padding:clamp(16px,3vw,30px);transform:rotate(-1.6deg)}
+.big-count{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.18;margin:1rem 0 1.4rem}
+.big-count em{font-style:normal;color:var(--flame-deep)}
+.country-cloud{display:flex;flex-wrap:wrap;gap:.55rem}
+.country-cloud li{list-style:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:.34rem .9rem;font-weight:800;font-size:.92rem;box-shadow:2px 3px 0 rgba(43,22,8,.8)}
+.country-cloud li:nth-child(3n){transform:rotate(-2.4deg);background:var(--sun-pale)}
+.country-cloud li:nth-child(3n+1){transform:rotate(1.8deg)}
+.country-cloud li:nth-child(4n){background:var(--peach-soft)}
+@media(max-width:900px){.reach-grid{grid-template-columns:1fr}}
+
+/* backed */
+.backed{background:linear-gradient(180deg,var(--cream),var(--sun-pale))}
+.logo-panel{margin-top:2.4rem;background:#fff;border:3px solid var(--ink);border-radius:36px;box-shadow:8px 10px 0 rgba(43,22,8,.9);padding:clamp(24px,4.5vw,48px);transform:rotate(-.5deg)}
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3.5vw,38px) clamp(20px,4vw,52px);align-items:center}
+.logo-grid figure{display:flex;align-items:center;justify-content:center;min-height:76px}
+.logo-grid img{width:auto;max-width:min(205px,100%);object-fit:contain}
+.reach-note{margin-top:2rem;font-family:"Fraunces",serif;font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:700}
+.reach-note .hl{background:linear-gradient(transparent 55%,var(--sun) 55%,var(--sun) 95%,transparent 95%)}
+@media(max-width:640px){.logo-grid{grid-template-columns:repeat(2,1fr)}.logo-grid figure{min-height:62px}}
+
+/* wheel journey */
+.journey{background:var(--ink);color:var(--cream);overflow:hidden}
+.journey .lede{color:#F3DCC3}
+.journey .eyebrow{background:var(--sun);color:var(--ink)}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;margin-top:2.6rem}
+.wheel-stage{position:relative;max-width:520px;margin:0 auto;width:100%}
+.wheel-pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:32px solid var(--flame);filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.wheel{position:relative;aspect-ratio:1;border-radius:50%;border:4px solid var(--cream);cursor:pointer;background:conic-gradient(from -60deg,var(--sun) 0 120deg,var(--peach) 120deg 240deg,#FF8A5C 240deg 360deg);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 10px rgba(43,22,8,.12);transition:transform 1s cubic-bezier(.25,.9,.25,1)}
+.wheel .num{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);color:var(--ink);font-family:"Fraunces",serif;font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:3px 4px 0 rgba(43,22,8,.85)}
+.wheel .n1{top:7%;left:50%;transform:translateX(-50%) rotate(-4deg)}
+.wheel .n2{bottom:14%;right:9%;transform:rotate(5deg)}
+.wheel .n3{bottom:14%;left:9%;transform:rotate(-5deg)}
+.wheel-center{position:absolute;inset:29%;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;box-shadow:5px 6px 0 rgba(0,0,0,.4);z-index:2;pointer-events:none}
+.wheel-center .step{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--flame-deep)}
+.wheel-center .name{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(1.35rem,4.5vw,2rem);line-height:1.05}
+.wheel-center .hint{font-size:.82rem;font-weight:800;color:var(--ink-soft)}
+.wheel-controls{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.8rem;flex-wrap:wrap}
+.stage-btn{font-family:inherit;font-weight:900;font-size:.98rem;border:3px solid var(--cream);background:transparent;color:var(--cream);border-radius:999px;padding:.55rem 1.25rem;cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease}
+.stage-btn:hover{transform:rotate(-1.5deg) translateY(-2px)}
+.stage-btn[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.arrow-btn{width:48px;height:48px;border-radius:50%;border:3px solid var(--cream);background:var(--flame);color:#fff;font-size:1.25rem;font-weight:900;cursor:pointer;line-height:1}
+.arrow-btn:hover{transform:rotate(-4deg) scale(1.06)}
+.stage-panel{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:32px;box-shadow:8px 10px 0 rgba(253,203,64,.95);padding:clamp(24px,4vw,40px);transform:rotate(1.2deg)}
+.stage-panel h3{font-size:clamp(1.7rem,3.6vw,2.4rem);margin:.4rem 0 .8rem}
+.stage-panel .kicker{font-weight:900;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;color:var(--flame-deep)}
+.stage-panel p{color:var(--ink-soft);font-size:1.06rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.tag-row li{list-style:none;background:var(--sun-pale);border:2px solid var(--ink);border-radius:999px;padding:.28rem .85rem;font-weight:800;font-size:.88rem}
+.tag-row li:nth-child(odd){transform:rotate(-1.6deg)}
+.tag-row li:nth-child(even){transform:rotate(1.4deg);background:var(--peach-soft)}
+.tier-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,30px);margin-top:3.4rem}
+.tier-card{border:3px solid var(--ink);border-radius:30px;padding:1.7rem 1.6rem;color:var(--ink);box-shadow:6px 8px 0 rgba(0,0,0,.55)}
+.tier-card:nth-child(1){background:var(--sun);transform:rotate(-1.8deg)}
+.tier-card:nth-child(2){background:var(--peach-soft);transform:rotate(1.4deg) translateY(14px)}
+.tier-card:nth-child(3){background:#FF8A5C;transform:rotate(-1.2deg)}
+.tier-card h3{font-size:1.65rem;margin:.7rem 0 .6rem}
+.tier-card p{color:#4A2C17;font-weight:600}
+.tier-card .tag-row li{background:rgba(255,252,244,.85)}
+@media(max-width:900px){.journey-grid{grid-template-columns:1fr}.tier-cards{grid-template-columns:1fr}.tier-card:nth-child(2){transform:rotate(1.4deg)}}
+
+/* financials */
+.fin-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:start}
+.fin-copy p{margin-top:1.15rem;font-size:1.08rem;color:var(--ink-soft);max-width:62ch}
+.fin-copy p strong{color:var(--ink)}
+.callouts{display:grid;gap:1.1rem}
+.callout{border:3px solid var(--ink);border-radius:26px;padding:1.3rem 1.5rem;box-shadow:5px 6px 0 rgba(43,22,8,.85)}
+.callout:nth-child(1){background:var(--sun);transform:rotate(-1.8deg)}
+.callout:nth-child(2){background:var(--paper);transform:rotate(1.5deg)}
+.callout:nth-child(3){background:var(--peach-soft);transform:rotate(-1.2deg)}
+.callout b{font-family:"Fraunces",serif;font-size:1.5rem;display:block;line-height:1.12}
+.callout span{font-weight:800;color:var(--ink-soft);font-size:.95rem}
+@media(max-width:900px){.fin-grid{grid-template-columns:1fr}}
+
+/* comparison */
+.compare{background:linear-gradient(180deg,var(--cream),var(--peach-soft))}
+.table-shell{margin-top:2.4rem;background:var(--paper);border:3px solid var(--ink);border-radius:32px;box-shadow:8px 10px 0 rgba(43,22,8,.9);padding:clamp(12px,3vw,30px);transform:rotate(-.5deg);overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:1rem .8rem;text-align:center;border-bottom:2px dashed rgba(43,22,8,.18);font-weight:800}
+th{font-size:.92rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+td:first-child,th:first-child{text-align:left;font-family:"Fraunces",serif;font-size:1.12rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+th.us{color:var(--flame-deep)}
+td.us{background:var(--sun-pale)}
+tr:last-child td{border-bottom:none}
+.yes{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--sage);color:#fff;align-items:center;justify-content:center;font-weight:900;border:2.5px solid var(--ink)}
+td.us .yes{background:var(--flame)}
+.no{color:rgba(43,22,8,.35);font-size:1.15rem}
+.integration{margin-top:2.2rem;font-family:"Fraunces",serif;font-size:clamp(1.45rem,3.4vw,2.2rem);font-weight:700;max-width:26ch;line-height:1.2}
+.integration em{color:var(--flame-deep)}
+
+/* next steps */
+.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,30px);margin-top:2.6rem}
+.next-card{background:var(--paper);border:3px solid var(--ink);border-radius:30px;padding:1.8rem 1.6rem;box-shadow:6px 8px 0 rgba(43,22,8,.85)}
+.next-card:nth-child(1){transform:rotate(-1.7deg)}
+.next-card:nth-child(2){transform:rotate(1.3deg) translateY(12px);background:var(--sun-pale)}
+.next-card:nth-child(3){transform:rotate(-1.1deg)}
+.next-card h3{font-size:1.55rem;margin:.9rem 0 .55rem;text-transform:lowercase}
+.next-card p{color:var(--ink-soft);font-weight:600}
+.icon-badge{width:64px;height:64px;border-radius:20px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)}
+@media(max-width:900px){.next-grid{grid-template-columns:1fr}.next-card:nth-child(2){transform:rotate(1.3deg)}}
+
+/* closing */
+.closing{background:linear-gradient(180deg,var(--cream),var(--sun-soft));overflow:hidden}
+.closing-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.closing h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.wait-card{background:var(--paper);border:3px solid var(--ink);border-radius:34px;box-shadow:8px 10px 0 rgba(43,22,8,.9);padding:clamp(24px,4vw,40px);transform:rotate(1.4deg)}
+.wait-card .promise{font-family:"Fraunces",serif;font-size:clamp(1.25rem,2.6vw,1.55rem);font-weight:700;line-height:1.3}
+.waitlist-form{margin-top:1.5rem}
+.waitlist-form label{font-weight:900;font-size:.92rem;display:block;margin-bottom:.45rem}
+.form-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.form-row input{flex:1 1 220px;font-family:inherit;font-size:1.02rem;font-weight:700;color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:999px;padding:.82rem 1.25rem;min-width:0}
+.form-row input::placeholder{color:rgba(43,22,8,.42)}
+.form-row input:focus{outline:3px solid var(--sun);outline-offset:2px}
+.form-msg{margin-top:1rem;font-weight:800;min-height:1.5em}
+.form-msg.ok{color:#3E6B34}
+.form-msg.err{color:var(--flame-deep)}
+.form-fine{margin-top:.35rem;color:var(--ink-soft);font-size:.92rem;font-weight:700}
+@media(max-width:900px){.closing-grid{grid-template-columns:1fr}.form-row .btn{width:100%;justify-content:center}}
+footer{background:var(--ink);color:var(--cream);padding:3rem 0;text-align:center}
+footer .brand{justify-content:center;color:var(--cream)}
+footer p{margin-top:.8rem;color:#E8CFAF;font-weight:700;font-size:.95rem}
+.sunrise-arc{display:block;margin:0 auto 1.2rem}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  .reveal{opacity:1;transform:rotate(var(--tilt,0deg))}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="TheGirlSavedByGrace home">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="10" fill="#FDCB40" stroke="#2B1608" stroke-width="3"/><path d="M6 38 Q24 28 42 38" fill="none" stroke="#FD4401" stroke-width="4" stroke-linecap="round"/><path d="M24 6v5M9 12l3.5 3.5M39 12l-3.5 3.5" stroke="#FD4401" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span>TheGirlSavedByGrace</span>
+    </a>
+    <div class="nav-links">
+      <a href="#reach">global reach</a>
+      <a href="#journey">the journey</a>
+      <a href="#comparison">comparison</a>
+    </div>
+    <a class="btn sun" href="#closing">Join the waitlist</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Faith integrated care</span>
+      <h1>TheGirlSaved<span class="hl">ByGrace</span></h1>
+      <p class="tagline hand">one teenager, at a time.</p>
+      <p class="lede">An AI powered platform connecting Christian therapists with teenagers facing mental health challenges. Built in public, with teens, not just for them.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#closing">Join the waitlist</a>
+        <a class="btn ghost" href="#journey">Spin the journey</a>
+        <span class="hero-note">Faith based, clinically supervised. No spam.</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>200,000+</b><span>people impacted</span></div>
+        <div class="stat"><b>100 countries</b><span>across the globe</span></div>
+      </div>
+    </div>
+    <div class="hero-art" data-parallax="8">
+      <span class="sticker s1">built with teens</span>
+      <div class="scene-card">
+        <svg viewBox="0 0 560 440" role="img" aria-label="Illustration of a sunrise over rolling hills with a winding path and a lighthouse" style="width:100%;height:auto">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D1"/><stop offset="1" stop-color="#FFD9A8"/></linearGradient></defs>
+          <rect x="4" y="4" width="552" height="432" rx="28" fill="url(#sky)"/>
+          <g stroke="#FD4401" stroke-width="7" stroke-linecap="round">
+            <path d="M280 52v34M176 84l22 26M384 84l-22 26M118 164h36M406 164h36"/>
+          </g>
+          <circle cx="280" cy="196" r="82" fill="#FDCB40" stroke="#2B1608" stroke-width="5"/>
+          <circle cx="252" cy="186" r="7" fill="#2B1608"/><circle cx="308" cy="186" r="7" fill="#2B1608"/>
+          <path d="M248 216 Q280 240 312 216" fill="none" stroke="#2B1608" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="228" cy="208" r="11" fill="#FFB59A"/><circle cx="332" cy="208" r="11" fill="#FFB59A"/>
+          <path d="M4 316 Q140 252 280 306 T556 292 V436 H4 Z" fill="#7A9B6D" stroke="#2B1608" stroke-width="5"/>
+          <path d="M4 366 Q170 316 330 356 T556 344 V436 H4 Z" fill="#5E8255" stroke="#2B1608" stroke-width="5"/>
+          <path d="M262 436 C 300 396, 238 382, 282 344 C 306 324, 292 306, 280 288" fill="none" stroke="#FFF8EA" stroke-width="26" stroke-linecap="round"/>
+          <path d="M262 436 C 300 396, 238 382, 282 344 C 306 324, 292 306, 280 288" fill="none" stroke="#2B1608" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>
+          <g>
+            <path d="M452 330 L466 238 H498 L512 330 Z" fill="#FFFCF4" stroke="#2B1608" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M459 292 L505 292 L509 318 L455 318 Z" fill="#FD4401"/>
+            <rect x="464" y="212" width="36" height="28" rx="7" fill="#FDCB40" stroke="#2B1608" stroke-width="5"/>
+            <path d="M458 212 L482 190 L506 212 Z" fill="#2B1608"/>
+            <path d="M500 222 L548 204 M500 232 L548 244" stroke="#FD4401" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 13"/>
+          </g>
+          <g fill="#2B1608"><circle cx="96" cy="120" r="5"/><circle cx="470" cy="96" r="5"/><circle cx="120" cy="216" r="4"/><circle cx="448" cy="160" r="4"/></g>
+          <path d="M70 150 q12 -14 24 0 q12 -14 24 0M420 128 q10 -12 20 0 q10 -12 20 0" fill="none" stroke="#2B1608" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="sticker s2 hand" style="font-size:1.35rem">you are seen here</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>faith integrated at every level &#10038; community to personalized one to one therapy &#10038; built in public, with teens &#10038; one teenager, at a time &#10038;</span>
+    <span>faith integrated at every level &#10038; community to personalized one to one therapy &#10038; built in public, with teens &#10038; one teenager, at a time &#10038;</span>
+  </div>
+</div>
+
+<!-- GLOBAL REACH -->
+<section id="reach">
+  <div class="wrap reach-grid">
+    <div class="globe-card reveal" style="--tilt:-1.6deg" data-parallax="6">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Illustrated globe with arcs connecting places around the world" style="width:100%;height:auto">
+        <circle cx="260" cy="210" r="168" fill="#EAF6F2" stroke="#2B1608" stroke-width="5"/>
+        <ellipse cx="260" cy="210" rx="72" ry="168" fill="none" stroke="#2B1608" stroke-width="3" opacity=".45"/>
+        <ellipse cx="260" cy="210" rx="132" ry="168" fill="none" stroke="#2B1608" stroke-width="3" opacity=".3"/>
+        <path d="M92 210 H428M118 128 Q260 172 402 128M118 292 Q260 248 402 292" fill="none" stroke="#2B1608" stroke-width="3" opacity=".45"/>
+        <path d="M150 300 Q260 90 392 150" fill="none" stroke="#FD4401" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15"/>
+        <path d="M128 170 Q260 330 404 262" fill="none" stroke="#C22E00" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14" opacity=".8"/>
+        <g fill="#FDCB40" stroke="#2B1608" stroke-width="4">
+          <circle cx="150" cy="300" r="13"/><circle cx="392" cy="150" r="13"/><circle cx="128" cy="170" r="11"/><circle cx="404" cy="262" r="11"/><circle cx="260" cy="112" r="11"/>
+        </g>
+        <path d="M244 96 q16 -20 32 0 q-16 8 -32 0Z" fill="#FD4401" stroke="#2B1608" stroke-width="3.5"/>
+        <circle cx="86" cy="66" r="24" fill="#FDCB40" stroke="#2B1608" stroke-width="4"/>
+        <path d="M86 26v-12M52 40l-9-9M120 40l9-9" stroke="#FD4401" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">global reach</span>
+      <p class="big-count"><em>200,000+ people impacted across 100 countries</em></p>
+      <ul class="country-cloud">
+        <li>United States</li><li>Philippines</li><li>United Kingdom</li><li>Uruguay</li>
+        <li>Canada</li><li>Singapore</li><li>Russia</li><li>Jamaica</li>
+        <li>South Africa</li><li>Czechia</li><li>Brazil</li><li>Nigeria</li>
+        <li>Germany</li><li>Australia</li><li>Mexico</li><li>India</li>
+        <li>Japan</li><li>Kenya</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BACKED -->
+<section class="backed" id="backed">
+  <div class="wrap">
+    <span class="eyebrow reveal">backed and supported by</span>
+    <h2 class="reveal" style="margin-top:1rem">Backed and supported by</h2>
+    <p class="lede reveal" style="margin-top:1rem">Backed by faith leaders and technology builders who believe in faith integrated care.</p>
+    <div class="logo-panel reveal" style="--tilt:-.5deg">
+      <div class="logo-grid">
+        <figure><img src="assets/logos/amazon.png" alt="Amazon" style="height:44px" loading="lazy"></figure>
+        <figure><img src="assets/logos/bank-of-america.png" alt="Bank of America" style="height:44px" loading="lazy"></figure>
+        <figure><img src="assets/logos/qualcomm.png" alt="Qualcomm" style="height:40px" loading="lazy"></figure>
+        <figure><img src="assets/logos/discover.png" alt="Discover" style="height:38px" loading="lazy"></figure>
+        <figure><img src="assets/logos/american-banker.png" alt="American Banker" style="height:36px" loading="lazy"></figure>
+        <figure><img src="assets/logos/arizent.png" alt="Arizent" style="height:38px" loading="lazy"></figure>
+        <figure><img src="assets/logos/tyndale.png" alt="Tyndale" style="height:48px" loading="lazy"></figure>
+        <figure><img src="assets/logos/bibleproject.png" alt="BibleProject" style="height:48px" loading="lazy"></figure>
+        <figure><img src="assets/logos/carol-mcleod.png" alt="Carol McLeod" style="height:60px" loading="lazy"></figure>
+      </div>
+    </div>
+    <p class="reach-note reveal">Combined reach over <span class="hl">six hundred fifty million.</span></p>
+  </div>
+</section>
+
+<!-- WHEEL JOURNEY / TIERS -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <span class="eyebrow reveal">the journey wheel</span>
+    <h2 class="reveal" style="margin-top:1rem">Three tiers, one mission.</h2>
+    <p class="lede reveal" style="margin-top:1rem">Freemium to premium journey. Community to personalized one to one therapy. Faith integrated at every level.</p>
+    <p class="hand reveal" style="font-size:1.7rem;color:var(--sun);transform:rotate(-1.6deg);display:inline-block;margin-top:.6rem">give the wheel a spin, one step at a time</p>
+
+    <div class="journey-grid">
+      <div>
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div class="wheel" id="wheel" role="button" tabindex="0" aria-label="Journey wheel. Activate to move to the next tier.">
+            <span class="num n1" aria-hidden="true">1</span>
+            <span class="num n2" aria-hidden="true">2</span>
+            <span class="num n3" aria-hidden="true">3</span>
+          </div>
+          <div class="wheel-center" aria-hidden="true">
+            <span class="step" id="wheelStep">Step 1 of 3</span>
+            <span class="name" id="wheelName">Freemium</span>
+            <span class="hint">tap the wheel</span>
+          </div>
+        </div>
+        <div class="wheel-controls">
+          <button class="arrow-btn" id="wheelPrev" type="button" aria-label="Previous tier">&#8592;</button>
+          <button class="stage-btn" type="button" data-stage="0" aria-pressed="true">1 Freemium</button>
+          <button class="stage-btn" type="button" data-stage="1" aria-pressed="false">2 Standard</button>
+          <button class="stage-btn" type="button" data-stage="2" aria-pressed="false">3 Premium</button>
+          <button class="arrow-btn" id="wheelNext" type="button" aria-label="Next tier">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="stage-panel" aria-live="polite">
+        <span class="kicker" id="stageKicker">Step 1 of 3, community</span>
+        <h3 id="stageTitle">Freemium</h3>
+        <p id="stageBody">Starting point to explore and connect in a Christian environment. Community support, basic resources, faith based content. Entry as exploration.</p>
+        <ul class="tag-row" id="stageTags">
+          <li>community support</li><li>basic resources</li><li>faith based content</li><li>user journey</li><li>explore and connect</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tier-cards">
+      <article class="tier-card reveal" style="--tilt:-1.8deg">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="17" cy="20" r="8" fill="#FFFCF4" stroke="#2B1608" stroke-width="3.5"/><circle cx="36" cy="20" r="8" fill="#FFB59A" stroke="#2B1608" stroke-width="3.5"/><path d="M5 44 Q17 32 29 44M24 44 Q36 32 48 44" fill="none" stroke="#2B1608" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Freemium</h3>
+        <p>Starting point to explore and connect in a Christian environment. Community support, basic resources, faith based content. Entry as exploration.</p>
+        <ul class="tag-row"><li>community support</li><li>basic resources</li><li>faith based content</li><li>user journey</li><li>explore and connect</li></ul>
+      </article>
+      <article class="tier-card reveal" style="--tilt:1.4deg">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="17" fill="#FDCB40" stroke="#2B1608" stroke-width="3.5"/><circle cx="20" cy="23" r="2.6" fill="#2B1608"/><circle cx="32" cy="23" r="2.6" fill="#2B1608"/><path d="M18 31 Q26 38 34 31" fill="none" stroke="#2B1608" stroke-width="3.5" stroke-linecap="round"/><path d="M26 2v6M6 10l4 4M46 10l-4 4" stroke="#FD4401" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Standard</h3>
+        <p>Structured support and community based therapy. Group therapy, personalized workshops, Christian wellness resources. Most choose this as regular rhythm.</p>
+        <ul class="tag-row"><li>group therapy</li><li>personalized workshops</li><li>Christian wellness resources</li><li>user journey</li><li>structured support</li></ul>
+      </article>
+      <article class="tier-card reveal" style="--tilt:-1.2deg">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M18 46 L22 20 H32 L36 46 Z" fill="#FFFCF4" stroke="#2B1608" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 33 H34 L35 40 H19 Z" fill="#FD4401"/><rect x="21" y="10" width="12" height="11" rx="3" fill="#FDCB40" stroke="#2B1608" stroke-width="3.5"/><path d="M36 13 L48 8M36 18 L48 22" stroke="#2B1608" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/></svg>
+        <h3>Premium</h3>
+        <p>Personalized professional support with comprehensive care. One on one therapy, personalized care plans, priority bookings plus exclusive content. For those who need dedicated time.</p>
+        <ul class="tag-row"><li>one on one therapy</li><li>personalized care plans</li><li>priority bookings</li><li>exclusive content</li><li>user journey</li><li>comprehensive care</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="wrap fin-grid">
+    <div class="fin-copy reveal">
+      <span class="eyebrow">financials narrative</span>
+      <h2 style="margin-top:1rem">Strong revenue potential from just a quarter of users</h2>
+      <p>Tested with more than five thousand on waitlist. We modeled only a quarter converting, the rest staying on community access. Even at that conservative share, the mix of standard and premium as access levels produces meaningful annual recurring without pressure to monetize everyone.</p>
+      <p>Growth is described qualitatively: year one establishes a launch cohort with higher share of community access, year two doubles active base as church partners activate, year three broadens to sixty thousand total with a heavier share moving into structured and personalized care. No dollar figures shown here, only the shape of the curve. Freemium stays majority, standard grows as habit, premium grows as outcomes.</p>
+      <p>Pricing was informed by direct survey, not by copying therapy marketplaces. Willingness maps to faith integrated value, not to generic telehealth.</p>
+    </div>
+    <div class="callouts">
+      <div class="callout reveal" style="--tilt:-1.8deg"><b>more than five thousand</b><span>on the waitlist, tested</span></div>
+      <div class="callout reveal" style="--tilt:1.5deg"><b>only a quarter converting</b><span>the rest staying on community access</span></div>
+      <div class="callout reveal" style="--tilt:-1.2deg"><b>sixty thousand total</b><span>year three, as structured and personalized care grows</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare" id="comparison">
+  <div class="wrap">
+    <span class="eyebrow reveal">comparison</span>
+    <h2 class="reveal" style="margin-top:1rem">why existing platforms fall short</h2>
+    <div class="table-shell reveal" style="--tilt:-.5deg">
+      <table>
+        <caption class="hand" style="caption-side:top;text-align:left;font-size:1.5rem;color:var(--flame-deep);padding:.4rem .8rem .8rem">side by side, plainly</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">BetterHelp</th><th scope="col">Hallow</th><th scope="col">Talkspace</th><th scope="col" class="us">TheGirlSavedByGrace</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>faith based</td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td><span class="yes" role="img" aria-label="Yes">&#10003;</span></td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">&#10003;</span></td></tr>
+          <tr><td>teenage specific</td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">&#10003;</span></td></tr>
+          <tr><td>customizable format</td><td><span class="yes" role="img" aria-label="Yes">&#10003;</span></td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td><span class="yes" role="img" aria-label="Yes">&#10003;</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">&#10003;</span></td></tr>
+          <tr><td>holistic approach</td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td><span class="yes" role="img" aria-label="Yes">&#10003;</span></td><td><span class="no" role="img" aria-label="No">&#10005;</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">&#10003;</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="integration reveal">The difference is not a feature checklist, <em>it is integration.</em></p>
+  </div>
+</section>
+
+<!-- WHERE CAPITAL GOES NEXT -->
+<section id="next">
+  <div class="wrap">
+    <span class="eyebrow reveal">foundrys funding</span>
+    <h2 class="reveal" style="margin-top:1rem">where capital goes next</h2>
+    <div class="next-grid">
+      <article class="next-card reveal" style="--tilt:-1.7deg">
+        <div class="icon-badge" style="background:var(--sun)">
+          <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30 Q10 42 24 42 Q38 42 40 30 L34 18 Q30 12 26 18 L24 24 L22 18 Q18 12 14 18 Z" fill="#FFFCF4" stroke="#2B1608" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 8 c3 4 3 7 0 10 c-3-3-3-6 0-10Z" fill="#FD4401" stroke="#2B1608" stroke-width="2.6"/></svg>
+        </div>
+        <h3>delegation</h3>
+        <p>Scaling therapist network with faith based supervision pipeline, credentialing, and delegation model for teen care. Priority Q1 Q2 twenty twenty six.</p>
+      </article>
+      <article class="next-card reveal" style="--tilt:1.3deg">
+        <div class="icon-badge" style="background:var(--sky)">
+          <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15" fill="#EAF6F2" stroke="#2B1608" stroke-width="3.2"/><ellipse cx="24" cy="26" rx="7" ry="15" fill="none" stroke="#2B1608" stroke-width="2.4" opacity=".5"/><path d="M9 26h30M13 16q11 6 22 0M13 36q11-6 22 0" fill="none" stroke="#2B1608" stroke-width="2.4" opacity=".5"/><path d="M10 14 Q24 2 40 10" fill="none" stroke="#FD4401" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/></svg>
+        </div>
+        <h3>expansion</h3>
+        <p>Two hundred twenty five plus countries roadmap via church and creator partnerships to unlock combined reach. Trust networks over paid acquisition.</p>
+      </article>
+      <article class="next-card reveal" style="--tilt:-1.1deg">
+        <div class="icon-badge" style="background:var(--peach-soft)">
+          <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 42 L20 18 H29 L32 42 Z" fill="#FFFCF4" stroke="#2B1608" stroke-width="3.2" stroke-linejoin="round"/><path d="M19 30h11l1 6H18Z" fill="#FD4401"/><rect x="20" y="9" width="9" height="9" rx="2.5" fill="#FDCB40" stroke="#2B1608" stroke-width="3"/><path d="M32 11 L44 6M32 16 L44 20" stroke="#2B1608" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
+        </div>
+        <h3>technology</h3>
+        <p>AI natural language plus sentiment analysis for safe matching, moderation, and personalized care plans. Built for safety first.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING / WAITLIST -->
+<section class="closing" id="closing">
+  <div class="wrap closing-grid">
+    <div class="reveal">
+      <svg class="sunrise-arc" width="150" height="76" viewBox="0 0 150 76" aria-hidden="true" style="margin:0 0 1rem">
+        <path d="M18 70 A57 57 0 0 1 132 70" fill="none" stroke="#FD4401" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 13"/>
+        <circle cx="75" cy="58" r="26" fill="#FDCB40" stroke="#2B1608" stroke-width="4"/>
+        <circle cx="66" cy="54" r="3" fill="#2B1608"/><circle cx="84" cy="54" r="3" fill="#2B1608"/>
+        <path d="M64 64 Q75 73 86 64" fill="none" stroke="#2B1608" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M6 72 H144" stroke="#2B1608" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h2>one teenager,<br>at a time.</h2>
+      <p class="lede" style="margin-top:1.2rem">Join teens, parents, and therapists waiting for faith integrated care that actually sees Gen Z. 200,000+ already impacted across 100 countries.</p>
+      <p class="hand" style="font-size:1.8rem;color:var(--flame-deep);transform:rotate(-2deg);display:inline-block;margin-top:1rem">come as you are</p>
+    </div>
+    <div class="wait-card reveal" style="--tilt:1.4deg">
+      <span class="eyebrow">closing</span>
+      <p class="promise" style="margin-top:1.1rem">Join the waitlist, early access, community updates. Faith based, clinically supervised. No spam.</p>
+      <form class="waitlist-form" novalidate>
+        <label for="waitlist-email">Email address</label>
+        <div class="form-row">
+          <input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you at email dot com" required>
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-fine">No spam. Community updates plus early access. Click to join.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="sunrise-arc" width="110" height="56" viewBox="0 0 150 76" aria-hidden="true">
+      <circle cx="75" cy="58" r="26" fill="#FDCB40" stroke="#FFF8EA" stroke-width="4"/>
+      <path d="M6 72 H144" stroke="#FFF8EA" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p class="brand"><span>TheGirlSavedByGrace</span></p>
+    <p>&copy; TheGirlSavedByGrace</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduced = false;
+  try {
+    reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (e) { reduced = false; }
+
+  /* ---------- Journey wheel ---------- */
+  var stages = [
+    {
+      name: "Freemium",
+      kicker: "Step 1 of 3, community",
+      body: "Starting point to explore and connect in a Christian environment. Community support, basic resources, faith based content. Entry as exploration.",
+      tags: ["community support", "basic resources", "faith based content", "user journey", "explore and connect"]
+    },
+    {
+      name: "Standard",
+      kicker: "Step 2 of 3, group",
+      body: "Structured support and community based therapy. Group therapy, personalized workshops, Christian wellness resources. Most choose this as regular rhythm.",
+      tags: ["group therapy", "personalized workshops", "Christian wellness resources", "user journey", "structured support"]
+    },
+    {
+      name: "Premium",
+      kicker: "Step 3 of 3, one on one",
+      body: "Personalized professional support with comprehensive care. One on one therapy, personalized care plans, priority bookings plus exclusive content. For those who need dedicated time.",
+      tags: ["one on one therapy", "personalized care plans", "priority bookings", "exclusive content", "user journey", "comprehensive care"]
+    }
+  ];
+  var current = 0;
+  var wheel = document.getElementById("wheel");
+  var wheelStep = document.getElementById("wheelStep");
+  var wheelName = document.getElementById("wheelName");
+  var stageKicker = document.getElementById("stageKicker");
+  var stageTitle = document.getElementById("stageTitle");
+  var stageBody = document.getElementById("stageBody");
+  var stageTags = document.getElementById("stageTags");
+  var stageBtns = document.querySelectorAll("[data-stage]");
+
+  function setStage(i) {
+    current = ((i % stages.length) + stages.length) % stages.length;
+    var s = stages[current];
+    if (wheel) {
+      wheel.style.transform = "rotate(" + (-120 * current) + "deg)";
+      wheel.setAttribute("aria-label", "Journey wheel, showing " + s.name + ", step " + (current + 1) + " of 3. Activate to move to the next tier.");
+    }
+    if (wheelStep) wheelStep.textContent = "Step " + (current + 1) + " of 3";
+    if (wheelName) wheelName.textContent = s.name;
+    if (stageKicker) stageKicker.textContent = s.kicker;
+    if (stageTitle) stageTitle.textContent = s.name;
+    if (stageBody) stageBody.textContent = s.body;
+    if (stageTags) {
+      stageTags.innerHTML = "";
+      s.tags.forEach(function (tag) {
+        var li = document.createElement("li");
+        li.textContent = tag;
+        stageTags.appendChild(li);
+      });
+    }
+    Array.prototype.forEach.call(stageBtns, function (btn, idx) {
+      btn.setAttribute("aria-pressed", idx === current ? "true" : "false");
+    });
+    return current;
+  }
+
+  Array.prototype.forEach.call(stageBtns, function (btn) {
+    btn.addEventListener("click", function () {
+      setStage(parseInt(btn.getAttribute("data-stage"), 10) || 0);
+    });
+  });
+  var prev = document.getElementById("wheelPrev");
+  var next = document.getElementById("wheelNext");
+  if (prev) prev.addEventListener("click", function () { setStage(current - 1); });
+  if (next) next.addEventListener("click", function () { setStage(current + 1); });
+  if (wheel) {
+    wheel.addEventListener("click", function () { setStage(current + 1); });
+    wheel.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "ArrowRight") {
+        if (ev.preventDefault) ev.preventDefault();
+        setStage(current + 1);
+      } else if (ev.key === "ArrowLeft") {
+        if (ev.preventDefault) ev.preventDefault();
+        setStage(current - 1);
+      }
+    });
+  }
+  setStage(0);
+
+  /* ---------- Waitlist (front end only, submits nothing) ---------- */
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+  }
+  var forms = document.querySelectorAll(".waitlist-form");
+  Array.prototype.forEach.call(forms, function (form) {
+    form.addEventListener("submit", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var input = form.querySelector("input[type=email]") || form.querySelector("input");
+      var msg = form.querySelector(".form-msg");
+      var button = form.querySelector("button[type=submit]") || form.querySelector("button");
+      if (!input || !validEmail(input.value)) {
+        if (msg) {
+          msg.textContent = "Please add a valid email so we can reach you.";
+          msg.className = "form-msg err";
+        }
+        if (input && input.focus) input.focus();
+        return false;
+      }
+      if (msg) {
+        msg.textContent = "You are in. Early access invite coming soon.";
+        msg.className = "form-msg ok";
+      }
+      if (button) button.textContent = "joined";
+      input.value = "";
+      return false;
+    });
+  });
+
+  /* ---------- Gentle reveals ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduced || typeof IntersectionObserver === "undefined") {
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
+  }
+
+  /* ---------- Soft parallax on illustrated cards ---------- */
+  if (!reduced && window.addEventListener) {
+    var layers = document.querySelectorAll("[data-parallax]");
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      var run = function () {
+        ticking = false;
+        var y = window.scrollY || window.pageYOffset || 0;
+        Array.prototype.forEach.call(layers, function (el) {
+          var depth = parseFloat(el.getAttribute("data-parallax")) || 0;
+          var rect = el.getBoundingClientRect ? el.getBoundingClientRect() : { top: 0 };
+          var offset = Math.max(-depth, Math.min(depth, (rect.top - y * 0) * 0.012));
+          el.style.translate = "0 " + offset.toFixed(1) + "px";
+        });
+      };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(run); else run();
+    }, { passive: true });
+  }
+
+  /* Exposed for the headless smoke test only. */
+  if (typeof window !== "undefined") {
+    window.__graceMaxima = { setStage: setStage, validEmail: validEmail, getStage: function () { return current; } };
+  }
+})();
+</script>
+</body>
+</html>
