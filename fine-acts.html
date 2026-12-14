@@ -103,6 +103,15 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
 .reveal{opacity:0;transform:translateY(28px);transition:.7s}.reveal.in{opacity:1;transform:none}
 @media(max-width:820px){section{padding:64px 0}.hero-grid,.wheelzone,.moneygrid{grid-template-columns:1fr}.globe{max-width:380px;margin:auto;width:100%}.statgrid,.cards,.blocks{grid-template-columns:1fr}.logopanel{grid-template-columns:repeat(2,1fr);padding:24px}.cols{columns:1}.block{min-height:0}.hero h1{font-size:clamp(50px,15vw,86px)}nav .btn{padding:11px 16px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.globe-wrap{position:relative;padding:34px 8px}
+.country-tag{position:absolute;z-index:3;background:#fff;border:3px solid var(--black);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:4px 4px 0 var(--black);white-space:nowrap}
+.country-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0}
+.country-cloud li{list-style:none;background:#fff;border:3px solid var(--black);border-radius:999px;padding:7px 16px;font-weight:800;box-shadow:4px 4px 0 var(--black)}
+.country-cloud li:nth-child(3n){transform:rotate(-2deg);background:var(--yellow)}
+.country-cloud li:nth-child(3n+1){transform:rotate(1.6deg)}
+.country-cloud li:nth-child(4n){background:var(--pink)}
+@media(max-width:820px){.country-tag{font-size:12px;padding:4px 10px}}
 </style>
 </head>
 <body>
@@ -119,8 +128,17 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
     <a class="btn" href="#waitlist">Join the waitlist →</a>
     <div class="chips"><span class="chip">200,000+ people impacted</span><span class="chip">100 countries</span><span class="chip">Global reach</span></div>
    </div>
-   <div class="globe" role="img" aria-label="A globe representing global reach across 100 countries">
-    <span class="dot" style="top:24%;left:22%"></span><span class="dot" style="top:42%;left:58%;background:var(--yellow)"></span><span class="dot" style="top:66%;left:34%;background:var(--green)"></span><span class="dot" style="top:30%;left:76%"></span>
+   <div class="globe-wrap">
+    <div class="globe" role="img" aria-label="A globe representing global reach across 100 countries">
+     <span class="dot" style="top:24%;left:22%"></span><span class="dot" style="top:42%;left:58%;background:var(--yellow)"></span><span class="dot" style="top:66%;left:34%;background:var(--green)"></span><span class="dot" style="top:30%;left:76%"></span>
+    </div>
+    <span class="country-tag" style="top:2%;left:4%;transform:rotate(-4deg);background:var(--yellow)">United States</span>
+    <span class="country-tag" style="top:8%;right:0;transform:rotate(3deg)">Philippines</span>
+    <span class="country-tag" style="top:38%;left:-2%;transform:rotate(2deg);background:var(--pink)">Brazil</span>
+    <span class="country-tag" style="top:46%;right:-2%;transform:rotate(-3deg);background:var(--yellow)">Nigeria</span>
+    <span class="country-tag" style="bottom:16%;left:0;transform:rotate(3deg)">United Kingdom</span>
+    <span class="country-tag" style="bottom:8%;right:4%;transform:rotate(-2deg);background:var(--pink)">India</span>
+    <span class="country-tag" style="bottom:-2%;left:34%;transform:rotate(2deg);background:#fff">Kenya</span>
    </div>
   </div>
  </div>
@@ -133,6 +151,8 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
   <div class="stat"><b data-count="200000" data-suffix="+">200,000+</b><span>people impacted</span></div>
   <div class="stat"><b data-count="100">100</b><span>countries</span></div>
  </div>
+  <ul class="country-cloud"><li>United States</li><li>Philippines</li><li>United Kingdom</li><li>Uruguay</li><li>Canada</li><li>Singapore</li><li>Russia</li><li>Jamaica</li><li>South Africa</li><li>Czechia</li><li>Brazil</li><li>Nigeria</li><li>Germany</li><li>Australia</li><li>Mexico</li><li>India</li><li>Japan</li><li>Kenya</li></ul>
+
 </div></section>
 
 <section class="backed"><div class="wrap reveal">
