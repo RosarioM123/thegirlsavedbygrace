@@ -26,15 +26,15 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 .btn.light{background:#fff;color:var(--black)}.btn.light:hover{background:var(--yellow)}
 section{padding:96px 0;position:relative}
 .hero{background:var(--yellow);min-height:100svh;padding-top:0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:48px 0 90px}
-.hero h1{font-size:clamp(54px,10.5vw,150px)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:24px 0 56px}
+.hero h1{font-size:clamp(48px,8.2vw,118px);overflow-wrap:normal;word-break:keep-all}
 .hero h1 .serif{font-size:.92em}
 .outline{color:transparent;-webkit-text-stroke:3px var(--black)}
 .lede{font-size:clamp(18px,2.4vw,24px);line-height:1.45;max-width:34ch;margin:28px 0 34px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chip{background:#fff;border:2px solid var(--black);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:4px 4px 0 var(--black)}
 .globe{aspect-ratio:1;border:4px solid var(--black);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--blue) 9% 55%,#7fc4ff 100%);position:relative;box-shadow:14px 14px 0 var(--black);animation:float 6s ease-in-out infinite}
-.globe:before,.globe:after{content:"";position:absolute;inset:12% 30%;border:3px solid rgba(17,17,17,.55);border-radius:50%}
-.globe:after{inset:30% 8%}
+
+
 .dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--hot);border:3px solid var(--black);z-index:2}
 @keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
 .stats{background:var(--black);color:#fff}
@@ -242,7 +242,7 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
     <button type="button" class="country-tag" data-country="Nigeria" style="top:46%;right:-2%;transform:rotate(-3deg);background:var(--yellow)">Nigeria</button>
     <button type="button" class="country-tag" data-country="United Kingdom" style="bottom:16%;left:0;transform:rotate(3deg)">United Kingdom</button>
     <button type="button" class="country-tag" data-country="India" style="bottom:8%;right:4%;transform:rotate(-2deg);background:var(--pink)">India</button>
-    <button type="button" class="country-tag" data-country="Kenya" style="bottom:-2%;left:34%;transform:rotate(2deg);background:#fff">Kenya</button>
+    <button type="button" class="country-tag" data-country="Kenya" style="bottom:4%;left:16%;transform:rotate(2deg);background:#fff">Kenya</button>
    </div>
   </div>
  </div>
@@ -561,7 +561,7 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
   var names=["United States","Philippines","United Kingdom","Uruguay","Canada","Singapore","Russia","Jamaica","South Africa","Czechia","Brazil","Nigeria","Germany","Australia","Mexico","India","Japan","Kenya"];
   var coords=[[0.7,-1.7],[0.25,2.1],[0.9,0.0],[-0.55,-0.95],[0.85,-1.85],[0.23,1.8],[1.0,1.4],[0.3,-1.35],[-0.52,0.43],[0.86,0.26],[-0.18,-0.9],[0.16,0.14],[0.89,0.18],[-0.44,2.35],[0.4,-1.78],[0.36,1.35],[0.64,2.44],[0.0,0.65]];
   var pins=coords.map(function(p,i){return{lat:p[0],lon:p[1],name:names[i],sx:0,sy:0,front:false};});
-  var rot=0,tilt=0.18,vel=0,dragging=false,lastX=0,lastY=0,lastMove=0,idleSince=Date.now();
+  var rot=0,tilt=0.18,vel=0,dragging=false,lastX=0,lastY=0,lastMove=0,idleSince=0;
   var visible=true,pulseName=null,pulseUntil=0,targetRot=null;
   function project(lat,lon){
     var x=Math.cos(lat)*Math.sin(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon);
@@ -576,15 +576,15 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
     pts.forEach(function(p){
       var q=project(p.lat,p.lon+rot);
       if(q.z<0.1)return;
-      ctx.beginPath();ctx.arc(cx+q.x*R,cy-q.y*R,3.4,0,7);
-      ctx.fillStyle='rgba(17,17,17,'+(0.22+q.z*0.68)+')';ctx.fill();
+      ctx.beginPath();ctx.arc(cx+q.x*R,cy-q.y*R,4.6,0,7);
+      ctx.fillStyle='rgba(17,17,17,'+(0.4+q.z*0.6)+')';ctx.fill();
     });
     pins.forEach(function(p){
       var q=project(p.lat,p.lon+rot);
       p.sx=cx+q.x*R;p.sy=cy-q.y*R;p.front=q.z>0.22;
       if(!p.front)return;
       var pulsing=(p.name===pulseName&&now<pulseUntil);
-      var r=pulsing?11+5*Math.sin(now/90):8;
+      var r=pulsing?13+5*Math.sin(now/90):10;
       if(pulsing){ctx.beginPath();ctx.arc(p.sx,p.sy,r+13+6*Math.sin(now/90),0,7);
         ctx.lineWidth=4;ctx.strokeStyle='#ff4fa3';ctx.stroke();}
       ctx.beginPath();ctx.arc(p.sx,p.sy,r,0,7);
@@ -602,7 +602,7 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
         if(Math.abs(diff)<0.01)targetRot=null;
       }else if(!dragging){
         if(Math.abs(vel)>0.0004){rot+=vel;vel*=0.94;idleSince=now;}
-        else if(!reduced&&now-idleSince>3000){rot+=0.005;}
+        else if(!reduced&&now-idleSince>3000){rot+=0.009;}
       }
       draw(now);
     }
@@ -647,7 +647,7 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
   });
   function endDrag(){
     if(!dragging)return;
-    dragging=false;box.classList.remove('dragging');idleSince=Date.now();
+    dragging=false;box.classList.remove('dragging');idleSince=0;
     if(Math.abs(vel)>0.09)vel=0.09*Math.sign(vel);
   }
   box.addEventListener('pointerup',endDrag);
@@ -658,7 +658,7 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
     pins.forEach(function(p){if(p.name===name)pin=p;});
     if(!pin)return;
     pulseName=name;pulseUntil=performance.now()+2600;
-    targetRot=-pin.lon;vel=0;idleSince=Date.now();
+    targetRot=-pin.lon;vel=0;idleSince=0;
     var r=c.getBoundingClientRect();
     tip.textContent=name;
     tip.style.left=(r.width*0.5+16)+'px';tip.style.top=(r.height*0.3)+'px';
