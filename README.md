@@ -1,7 +1,7 @@
 # TheGirlSavedByGrace site
 
 Public site for TheGirlSavedByGrace, served with GitHub Pages at
-https://rosariom123.github.io/grace/
+https://rosariom123.github.io/thegirlsavedbygrace/
 
 ## What is here
 
