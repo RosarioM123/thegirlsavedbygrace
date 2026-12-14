@@ -1,6 +1,466 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TheGirlSavedByGrace</title>
-<meta http-equiv="refresh" content="0; url=./">
-<link rel="canonical" href="./">
-</head><body><p><a href="./">TheGirlSavedByGrace</a></p></body></html>
+<meta name="description" content="TheGirlSavedByGrace. Faith based, clinically supervised care for teenagers. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#ffd400;--pink:#ff7eb6;--hot:#ff4fa3;--blue:#bfe3ff;--black:#111;--cream:#fff6e8;--green:#37d67a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,system-ui,sans-serif;color:var(--black);background:var(--cream);overflow-x:hidden}
+::selection{background:var(--black);color:var(--yellow)}
+a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 24px}
+h1,h2,.black{font-family:"Archivo Black",Archivo,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+.kicker{display:inline-block;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px;border:2px solid currentColor;border-radius:999px;padding:7px 14px}
+.ticker{background:var(--black);color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:800}
+.logo{font-family:"Archivo Black";font-size:clamp(15px,2.4vw,22px);text-decoration:none}
+.btn{display:inline-block;background:var(--black);color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:16px 26px;border-radius:999px;border:3px solid var(--black);transition:.2s;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--hot);color:#fff;transform:translateY(-2px) rotate(-1deg)}
+.btn.light{background:#fff;color:var(--black)}.btn.light:hover{background:var(--yellow)}
+section{padding:96px 0;position:relative}
+.hero{background:var(--yellow);min-height:100svh;padding-top:0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:48px 0 90px}
+.hero h1{font-size:clamp(54px,10.5vw,150px)}
+.hero h1 .serif{font-size:.92em}
+.outline{color:transparent;-webkit-text-stroke:3px var(--black)}
+.lede{font-size:clamp(18px,2.4vw,24px);line-height:1.45;max-width:34ch;margin:28px 0 34px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chip{background:#fff;border:2px solid var(--black);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:4px 4px 0 var(--black)}
+.globe{aspect-ratio:1;border:4px solid var(--black);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--blue) 9% 55%,#7fc4ff 100%);position:relative;box-shadow:14px 14px 0 var(--black);animation:float 6s ease-in-out infinite}
+.globe:before,.globe:after{content:"";position:absolute;inset:12% 30%;border:3px solid rgba(17,17,17,.55);border-radius:50%}
+.globe:after{inset:30% 8%}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--hot);border:3px solid var(--black);z-index:2}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+.stats{background:var(--black);color:#fff}
+.stats h2{font-size:clamp(40px,7vw,92px);margin:26px 0 50px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stat{border-top:4px solid var(--yellow);padding-top:22px}
+.stat b{font-family:"Archivo Black";font-size:clamp(58px,11vw,150px);line-height:.9;display:block;color:var(--yellow)}
+.stat:nth-child(2) b{color:var(--pink)}.stat span{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.backed{background:var(--pink)}
+h2.big{font-size:clamp(42px,7.5vw,96px);margin:24px 0}
+.sub{font-size:clamp(18px,2.4vw,24px);line-height:1.5;max-width:58ch;font-weight:600}
+.logopanel{background:var(--cream);border:3px solid var(--black);border-radius:28px;box-shadow:10px 10px 0 var(--black);padding:34px;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px;align-items:center}
+.logopanel img{width:100%;height:64px;object-fit:contain}
+.reach{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(24px,4vw,46px);line-height:1.05;margin-top:44px;max-width:20ch}
+.tiers{background:var(--blue)}
+.wheelzone{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:48px}
+.wheelwrap{position:relative;max-width:520px;margin:auto;width:100%}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:3;font-size:34px}
+.wheel{aspect-ratio:1;border-radius:50%;border:5px solid var(--black);box-shadow:12px 12px 0 var(--black);position:relative;transition:transform .9s cubic-bezier(.2,.9,.25,1);background:conic-gradient(var(--yellow) 0 120deg,var(--pink) 120deg 240deg,#fff 240deg 360deg)}
+.wheel button{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;border:3px solid var(--black);background:#fff;font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(13px,2vw,19px);cursor:pointer;padding:8px}
+.wheel button:hover,.wheel button[aria-pressed="true"]{background:var(--black);color:var(--yellow)}
+.w1{top:6%;left:31%}.w2{bottom:12%;right:4%}.w3{bottom:12%;left:4%}
+.hub{position:absolute;inset:39%;background:var(--black);color:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.08em;padding:10px;z-index:2}
+.panel{background:#fff;border:3px solid var(--black);border-radius:28px;box-shadow:10px 10px 0 var(--black);padding:38px}
+.panel h3{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(34px,5vw,58px);line-height:.95;margin:14px 0 18px}
+.panel ul{list-style:none;padding:0;display:grid;gap:12px;font-size:19px;font-weight:600}
+.panel li:before{content:"● ";color:var(--hot)}
+.spin{margin-top:26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.card{border:3px solid var(--black);border-radius:24px;padding:28px;box-shadow:7px 7px 0 var(--black)}
+.card:nth-child(1){background:var(--yellow)}.card:nth-child(2){background:var(--pink)}.card:nth-child(3){background:#fff}
+.card h3{font-family:"Archivo Black";text-transform:uppercase;font-size:28px;margin-bottom:14px}
+.card p{font-size:17px;line-height:1.55;font-weight:600}
+.editorial{background:var(--cream)}
+.cols{columns:2;column-gap:56px;font-size:19px;line-height:1.65;margin-top:40px}
+.cols p{margin-bottom:22px;break-inside:avoid}.cols p:first-child::first-letter{font-family:"Archivo Black";font-size:64px;float:left;line-height:.85;padding-right:12px}
+.compare{background:var(--black);color:#fff}
+.tablewrap{overflow-x:auto;margin-top:44px;border:3px solid #fff;border-radius:24px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:17px}
+th,td{padding:18px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.25)}
+th{font-family:"Archivo Black";text-transform:uppercase;font-size:15px}
+td:last-child,th:last-child{background:var(--yellow);color:var(--black);font-weight:800}
+.mark{font-size:22px}.legend{margin-top:16px;color:#ddd;font-weight:600}
+.money{background:var(--yellow)}
+.moneygrid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-top:44px}
+.quarter{width:min(340px,70vw);aspect-ratio:1;border-radius:50%;border:5px solid var(--black);background:conic-gradient(var(--hot) 0 25%,#fff 25% 100%);display:grid;place-items:center;box-shadow:12px 12px 0 var(--black)}
+.quarter b{background:var(--black);color:#fff;border-radius:50%;width:46%;aspect-ratio:1;display:grid;place-items:center;font-family:"Archivo Black";font-size:34px}
+.funnel{display:grid;gap:14px}.funnel div{border:3px solid var(--black);border-radius:999px;padding:16px 24px;font-weight:800;text-transform:uppercase;background:#fff}
+.funnel div:nth-child(2){background:var(--pink);margin-left:8%}.funnel div:nth-child(3){background:var(--blue);margin-left:16%}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr)}
+.block{padding:72px 40px;min-height:440px}.block h3{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(32px,4vw,52px);line-height:.95;margin:20px 0}
+.block p{font-size:18px;line-height:1.6;font-weight:600}
+.block:nth-child(1){background:var(--pink)}.block:nth-child(2){background:var(--blue)}.block:nth-child(3){background:var(--black);color:#fff}
+.wait{background:var(--blue)}
+.waitcard{background:#fff;border:3px solid var(--black);border-radius:32px;box-shadow:12px 12px 0 var(--black);padding:clamp(32px,6vw,64px);max-width:860px;margin:auto;text-align:center}
+.waitcard h2{font-size:clamp(40px,7vw,80px);margin:22px 0 18px}
+form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+input[type=email]{flex:1 1 300px;max-width:440px;padding:17px 22px;border:3px solid var(--black);border-radius:999px;font:inherit;font-size:17px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+.msg{min-height:28px;margin-top:18px;font-weight:800;font-size:18px}.msg.ok{color:#087a3d}.msg.err{color:#c4004f}
+footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
+.footmarquee{white-space:nowrap;font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(34px,6vw,72px);line-height:1}
+.footmarquee div{display:inline-block;animation:tick 22s linear infinite}
+.footmarquee span{color:var(--yellow)}.footmarquee i{font-style:normal;color:var(--pink)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;color:#ccc;font-weight:600}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){section{padding:64px 0}.hero-grid,.wheelzone,.moneygrid{grid-template-columns:1fr}.globe{max-width:380px;margin:auto;width:100%}.statgrid,.cards,.blocks{grid-template-columns:1fr}.logopanel{grid-template-columns:repeat(2,1fr);padding:24px}.cols{columns:1}.block{min-height:0}.hero h1{font-size:clamp(50px,15vw,86px)}nav .btn{padding:11px 16px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.globe-wrap{position:relative;padding:34px 8px}
+.country-tag{position:absolute;z-index:3;color:#111;background:#fff;border:3px solid var(--black);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:4px 4px 0 var(--black);white-space:nowrap}
+.country-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0}
+.country-cloud li{list-style:none;color:#111;background:#fff;border:3px solid var(--black);border-radius:999px;padding:7px 16px;font-weight:800;box-shadow:4px 4px 0 var(--black)}
+.country-cloud li:nth-child(3n){transform:rotate(-2deg);background:var(--yellow)}
+.country-cloud li:nth-child(3n+1){transform:rotate(1.6deg)}
+.country-cloud li:nth-child(4n){background:var(--pink)}
+@media(max-width:820px){.country-tag{font-size:12px;padding:4px 10px}}
+
+.mascot-star{position:relative;display:inline-block;background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.mascot-star img{width:150px;height:150px;filter:drop-shadow(6px 6px 0 rgba(17,17,17,.9));animation:starBob 3.2s ease-in-out infinite;transition:transform .18s}
+.mascot-star:hover img{transform:scale(1.07) rotate(-4deg)}
+.mascot-star:active img{transform:scale(.92)}
+@keyframes starBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.star-bubble{position:absolute;left:78%;top:-14px;background:#fff;border:3px solid var(--black);border-radius:16px;box-shadow:4px 4px 0 var(--black);padding:8px 14px;font-weight:800;font-size:15px;line-height:1.25;white-space:nowrap;opacity:0;transform:rotate(3deg) scale(.8);transition:.22s;pointer-events:none;z-index:5;color:var(--black)}
+.star-bubble.show{opacity:1;transform:rotate(3deg) scale(1)}
+.sparkle{position:absolute;width:10px;height:10px;background:var(--pink);border:2px solid var(--black);border-radius:2px;pointer-events:none;z-index:4;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.2);opacity:0}}
+.nav-star{width:38px;height:38px;vertical-align:-10px;margin-right:8px}
+@media(max-width:820px){.mascot-star img{width:104px;height:104px}.star-bubble{font-size:13px;left:64%}}
+@media(prefers-reduced-motion:reduce){.mascot-star img{animation:none}}
+
+.country-marquee{overflow:hidden;margin:34px -6vw 0;transform:rotate(-1.2deg)}
+.country-track{display:flex;gap:12px;width:max-content;animation:countryDrift 36s linear infinite;padding:6px 0}
+.country-track span{color:#111;background:#fff;border:3px solid var(--black);border-radius:999px;padding:8px 18px;font-weight:800;box-shadow:4px 4px 0 var(--black);white-space:nowrap}
+.country-track span:nth-child(3n){background:var(--yellow)}
+.country-track span:nth-child(3n+1){background:var(--pink)}
+.country-track span:nth-child(4n){background:var(--blue)}
+@keyframes countryDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.country-track{animation:none}}
+#globeCanvas{width:100%;height:100%;display:block}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mascot-star.svg">
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div>Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦&nbsp;</div></div>
+
+<header class="hero">
+ <div class="wrap">
+  <nav><a class="logo" href="#top"><img class="nav-star" src="assets/mascot-star.svg" alt="">TheGirlSavedByGrace</a><a class="btn" href="#waitlist">Join waitlist</a></nav>
+  <div class="hero-grid" id="top">
+   <div>
+    <span class="kicker">Faith integrated care</span>
+    <h1>One <span class="serif">teenager,</span><br><span class="outline">at a</span> time.</h1>
+    <p class="lede">Faith based, clinically supervised care, built so no teenager has to choose between their faith and getting support.</p>
+    <a class="btn" href="#waitlist">Join the waitlist →</a>
+    <div class="chips"><span class="chip">200,000+ people impacted</span><span class="chip">100 countries</span><span class="chip">Global reach</span></div>
+    <div style="margin-top:26px"><button class="mascot-star" id="starMascot" type="button" aria-label="Tap the star mascot">
+      <img src="assets/mascot-star.svg" alt="TheGirlSavedByGrace star mascot">
+      <span class="star-bubble" id="starBubble">Tap me</span>
+    </button></div>
+   </div>
+   <div class="globe-wrap">
+    <div class="globe" role="img" aria-label="A globe representing global reach across 100 countries">
+     <canvas id="globeCanvas" width="520" height="520"></canvas>
+    </div>
+    <span class="country-tag" style="top:2%;left:4%;transform:rotate(-4deg);background:var(--yellow)">United States</span>
+    <span class="country-tag" style="top:8%;right:0;transform:rotate(3deg)">Philippines</span>
+    <span class="country-tag" style="top:38%;left:-2%;transform:rotate(2deg);background:var(--pink)">Brazil</span>
+    <span class="country-tag" style="top:46%;right:-2%;transform:rotate(-3deg);background:var(--yellow)">Nigeria</span>
+    <span class="country-tag" style="bottom:16%;left:0;transform:rotate(3deg)">United Kingdom</span>
+    <span class="country-tag" style="bottom:8%;right:4%;transform:rotate(-2deg);background:var(--pink)">India</span>
+    <span class="country-tag" style="bottom:-2%;left:34%;transform:rotate(2deg);background:#fff">Kenya</span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="stats"><div class="wrap reveal">
+ <span class="kicker">Global reach</span>
+ <h2>The movement is <span class="serif">already</span> moving.</h2>
+ <div class="statgrid">
+  <div class="stat"><b data-count="200000" data-suffix="+">200,000+</b><span>people impacted</span></div>
+  <div class="stat"><b data-count="100">100</b><span>countries</span></div>
+ </div>
+  <div class="country-marquee" aria-label="Countries reached"><div class="country-track"><span>United States</span><span>Philippines</span><span>United Kingdom</span><span>Uruguay</span><span>Canada</span><span>Singapore</span><span>Russia</span><span>Jamaica</span><span>South Africa</span><span>Czechia</span><span>Brazil</span><span>Nigeria</span><span>Germany</span><span>Australia</span><span>Mexico</span><span>India</span><span>Japan</span><span>Kenya</span><span>United States</span><span>Philippines</span><span>United Kingdom</span><span>Uruguay</span><span>Canada</span><span>Singapore</span><span>Russia</span><span>Jamaica</span><span>South Africa</span><span>Czechia</span><span>Brazil</span><span>Nigeria</span><span>Germany</span><span>Australia</span><span>Mexico</span><span>India</span><span>Japan</span><span>Kenya</span></div></div>
+
+</div></section>
+
+<section class="backed"><div class="wrap reveal">
+ <span class="kicker">Backed and supported by</span>
+ <h2 class="big">Not walking<br><span class="serif">alone.</span></h2>
+ <p class="sub">Backed by faith leaders and technology builders who believe in faith integrated care.</p>
+ <div class="logopanel">
+  <img src="assets/logos/amazon.png" alt="Amazon"><img src="assets/logos/bank-of-america.png" alt="Bank of America"><img src="assets/logos/qualcomm.png" alt="Qualcomm">
+  <img src="assets/logos/discover.png" alt="Discover"><img src="assets/logos/american-banker.png" alt="American Banker"><img src="assets/logos/arizent.png" alt="Arizent">
+  <img src="assets/logos/tyndale.png" alt="Tyndale"><img src="assets/logos/bibleproject.png" alt="BibleProject"><img src="assets/logos/carol-mcleod.png" alt="Carol McLeod">
+ </div>
+ <p class="reach">Combined reach over six hundred fifty million.</p>
+</div></section>
+
+<section class="tiers"><div class="wrap reveal">
+ <span class="kicker">Pick your path</span>
+ <h2 class="big">Three tiers.<br><span class="serif">One mission.</span></h2>
+ <p class="sub">Spin the wheel, tap a tier, explore what is inside. Every path starts with community and faith.</p>
+ <div class="wheelzone">
+  <div class="wheelwrap"><div class="pointer" aria-hidden="true">▼</div>
+   <div class="wheel" id="wheel">
+    <button class="w1" type="button" data-tier="0" aria-pressed="true">Freemium</button>
+    <button class="w2" type="button" data-tier="1" aria-pressed="false">Standard</button>
+    <button class="w3" type="button" data-tier="2" aria-pressed="false">Premium</button>
+    <div class="hub">Three tiers<br>One mission</div>
+   </div>
+  </div>
+  <div class="panel" aria-live="polite">
+   <span class="kicker" id="tierTag">Start here</span>
+   <h3 id="tierName">Freemium</h3>
+   <ul id="tierList"><li>Community</li><li>Basic support</li><li>Faith content</li></ul>
+   <button class="btn spin" id="spinBtn" type="button">Spin the wheel ↻</button>
+  </div>
+ </div>
+ <div class="cards">
+  <article class="card"><h3>Freemium</h3><p>Starting point to explore and connect in a Christian environment. Community support, basic resources, faith based content. Entry as exploration.</p></article>
+  <article class="card"><h3>Standard</h3><p>Structured support and community based therapy. Group therapy, personalized workshops, Christian wellness resources. Most choose this as regular rhythm.</p></article>
+  <article class="card"><h3>Premium</h3><p>Personalized professional support with comprehensive care. One on one therapy, personalized care plans, priority bookings plus exclusive content. For those who need dedicated time.</p></article>
+ </div>
+</div></section>
+
+<section class="editorial"><div class="wrap reveal">
+ <span class="kicker">The idea</span>
+ <h2 class="big">Faith and care,<br><span class="serif">in the same room.</span></h2>
+ <div class="cols">
+  <p>TheGirlSavedByGrace brings faith and clinical care together in one place, for teenagers, one teenager at a time. Community, faith content, group therapy, workshops, Christian wellness, and one-on-one personalized care sit on one path, not scattered across separate apps and separate worlds.</p>
+  <p>That path has three tiers and one mission. Freemium opens the door with community, basic support, and faith content. Standard goes deeper with group therapy, workshops, and Christian wellness. Premium brings one-on-one, personalized care with priority bookings.</p>
+  <p>Behind it stand faith leaders and technology builders who believe in faith integrated care, with a combined reach over six hundred fifty million. The reach so far is global: 200,000+ people impacted across 100 countries.</p>
+  <p>Faith based. Clinically supervised. That is the whole design, and it is why the waitlist exists: early access, community updates, and a place in line as each tier opens.</p>
+ </div>
+</div></section>
+
+<section class="compare"><div class="wrap reveal">
+ <span class="kicker">The landscape</span>
+ <h2 class="big">Why existing platforms <span class="serif">fall short.</span></h2>
+ <p class="sub">The difference is not a feature checklist, it is integration.</p>
+ <div class="tablewrap"><table>
+  <thead><tr><th scope="col">What a teenager gets</th><th scope="col">BetterHelp</th><th scope="col">Hallow</th><th scope="col">Talkspace</th><th scope="col">TheGirlSavedByGrace</th></tr></thead>
+  <tbody>
+   <tr><td>faith based</td><td class="mark">×</td><td class="mark">✓</td><td class="mark">×</td><td class="mark">✓</td></tr>
+   <tr><td>teenage specific</td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td><td class="mark">✓</td></tr>
+   <tr><td>customizable format</td><td class="mark">✓</td><td class="mark">×</td><td class="mark">✓</td><td class="mark">✓</td></tr>
+   <tr><td>holistic approach</td><td class="mark">×</td><td class="mark">✓</td><td class="mark">×</td><td class="mark">✓</td></tr>
+  </tbody>
+ </table></div>
+ <p class="legend">✓ Included. × Not included.</p>
+</div></section>
+
+<section class="money"><div class="wrap reveal">
+ <span class="kicker">The model</span>
+ <h2 class="big">Strong revenue potential from just <span class="serif">a quarter</span> of users.</h2>
+ <div class="moneygrid">
+  <div class="quarter" role="img" aria-label="A circle with one quarter highlighted"><b>1/4</b></div>
+  <div>
+   <p class="sub">Tested with more than five thousand on waitlist. We modeled only a quarter converting, the rest staying on community access. Even at that conservative share, the mix of standard and premium as access levels produces meaningful annual recurring without pressure to monetize everyone.</p>
+   <p class="sub">Growth is described qualitatively: year one establishes a launch cohort with higher share of community access, year two doubles active base as church partners activate, year three broadens to sixty thousand total with a heavier share moving into structured and personalized care. No dollar figures shown here, only the shape of the curve. Freemium stays majority, standard grows as habit, premium grows as outcomes.</p>
+   <p class="sub">Pricing was informed by direct survey, not by copying therapy marketplaces. Willingness maps to faith integrated value, not to generic telehealth.</p>
+   <div class="funnel" style="margin-top:28px"><div>Freemium · community</div><div>Standard · group care</div><div>Premium · one-on-one</div></div>
+  </div>
+ </div>
+</div></section>
+
+<div class="blocks">
+ <article class="block reveal"><span class="kicker">01</span><h3>Delegation</h3><p>Scaling therapist network with faith based supervision pipeline, credentialing, and delegation model for teen care. Priority Q1 Q2 twenty twenty six.</p></article>
+ <article class="block reveal"><span class="kicker">02</span><h3>Expansion</h3><p>Two hundred twenty five plus countries roadmap via church and creator partnerships to unlock combined reach. Trust networks over paid acquisition.</p></article>
+ <article class="block reveal"><span class="kicker">03</span><h3>Technology</h3><p>AI natural language plus sentiment analysis for safe matching, moderation, and personalized care plans. Built for safety first.</p></article>
+</div>
+
+<section class="wait" id="waitlist"><div class="wrap reveal">
+ <div class="waitcard">
+  <span class="kicker">Early access</span>
+  <h2>Join the <span class="serif">waitlist.</span></h2>
+  <p class="sub" style="margin:auto">Join the waitlist, early access, community updates. Faith based, clinically supervised. No spam.</p>
+  <form id="waitForm" novalidate>
+   <label class="sr" for="email" style="position:absolute;left:-9999px">Email address</label>
+   <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+   <button class="btn" type="submit">Join waitlist</button>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ </div>
+</div></section>
+
+<footer>
+ <div class="footmarquee" aria-hidden="true"><div><span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦ <span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦&nbsp;</div></div>
+ <div class="wrap legal"><span>© TheGirlSavedByGrace</span><span>Faith based · Clinically supervised · No spam</span><a href="#waitlist">Join the waitlist ↑</a></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tiers = [
+    {tag:"Start here", name:"Freemium", items:["Community","Basic support","Faith content"]},
+    {tag:"Go deeper", name:"Standard", items:["Group therapy","Workshops","Christian wellness"]},
+    {tag:"Closest care", name:"Premium", items:["One-on-one care","Personalized care","Priority bookings"]}
+  ];
+  var current = 0, angle = 0;
+  var wheel = document.getElementById("wheel");
+  var tag = document.getElementById("tierTag");
+  var name = document.getElementById("tierName");
+  var list = document.getElementById("tierList");
+  var buttons = wheel.querySelectorAll("button[data-tier]");
+  function show(i){
+    current = ((i % tiers.length) + tiers.length) % tiers.length;
+    tag.textContent = tiers[current].tag;
+    name.textContent = tiers[current].name;
+    list.innerHTML = "";
+    tiers[current].items.forEach(function(item){
+      var li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+    buttons.forEach(function(b){
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-tier")) === current));
+    });
+  }
+  function go(i){
+    var target = ((i % tiers.length) + tiers.length) % tiers.length;
+    var steps = (target - current + tiers.length) % tiers.length;
+    if (steps === 0) steps = tiers.length;
+    angle -= steps * 120;
+    wheel.style.transform = "rotate(" + angle + "deg)";
+    show(target);
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){ go(Number(b.getAttribute("data-tier"))); });
+  });
+  document.getElementById("spinBtn").addEventListener("click", function(){ go(current + 1); });
+
+  var form = document.getElementById("waitForm");
+  var email = document.getElementById("email");
+  var msg = document.getElementById("msg");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var value = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      msg.textContent = "Please enter a valid email address.";
+      msg.className = "msg err";
+      email.focus();
+      return;
+    }
+    msg.textContent = "You are in. Early access invite coming soon.";
+    msg.className = "msg ok";
+    form.reset();
+  });
+
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  var counters = document.querySelectorAll("[data-count]");
+  function countUp(el){
+    var end = Number(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (reduced) { el.textContent = end.toLocaleString("en-US") + suffix; return; }
+    var start = null;
+    function frame(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1400, 1);
+      el.textContent = Math.round(end * p).toLocaleString("en-US") + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold: 0.4});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(countUp);
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var star=document.getElementById('starMascot'),bubble=document.getElementById('starBubble');
+  if(!star)return;
+  var lines=['You are not alone.','One teenager, at a time.','Grace looks good on you.','Keep going.','You are loved.','100 countries, one family.'];
+  var i=0,ctx=null,timer=null;
+  function chime(base){
+    try{
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state==='suspended')ctx.resume();
+      [0,4,7,12].forEach(function(step,n){
+        var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+n*0.07;
+        o.type='sine';o.frequency.value=base*Math.pow(2,step/12);
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.6);
+      });
+    }catch(e){}
+  }
+  function sparkles(){
+    for(var n=0;n<10;n++){
+      var sp=document.createElement('span');sp.className='sparkle';
+      var a=Math.random()*Math.PI*2,d=70+Math.random()*70;
+      sp.style.left='46%';sp.style.top='42%';
+      sp.style.setProperty('--dx',Math.cos(a)*d+'px');
+      sp.style.setProperty('--dy',Math.sin(a)*d+'px');
+      if(n%3===0)sp.style.background='#7fc4ff';else if(n%3===1)sp.style.background='#fff';
+      star.appendChild(sp);setTimeout(function(el){el.remove()},850,sp);
+    }
+  }
+  star.addEventListener('click',function(){
+    bubble.textContent=lines[i%lines.length];i++;
+    bubble.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){bubble.classList.remove('show')},2200);
+    chime(660+((i%4)*55));sparkles();
+  });
+  star.addEventListener('mouseenter',function(){bubble.textContent='Tap me';bubble.classList.add('show')});
+  star.addEventListener('mouseleave',function(){bubble.classList.remove('show')});
+  var form=document.querySelector('form');
+  if(form)form.addEventListener('submit',function(){chime(523)});
+})();
+</script>
+
+<script>
+(function(){
+  var c=document.getElementById('globeCanvas');if(!c)return;
+  var ctx=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=W*0.46;
+  var pts=[];
+  for(var lat=-75;lat<=75;lat+=7.5){var n=Math.max(6,Math.round(36*Math.cos(lat*Math.PI/180)));
+    for(var k=0;k<n;k++){pts.push({lat:lat*Math.PI/180,lon:(k/n)*Math.PI*2});}}
+  var pins=[[0.7,-1.7],[0.25,2.1],[0.9,0.0],[-0.55,-0.95],[0.85,-1.85],[0.23,1.8],[1.0,1.4],[0.3,-1.35],[-0.52,0.43],[0.86,0.26],[-0.18,-0.9],[0.16,0.14],[0.89,0.18],[-0.44,2.35],[0.4,-1.78],[0.36,1.35],[0.64,2.44],[0.0,0.65]];
+  var rot=0,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle='#bfe3ff';ctx.fill();
+    ctx.lineWidth=7;ctx.strokeStyle='#111';ctx.stroke();
+    pts.forEach(function(p){
+      var lon=p.lon+rot,x=Math.cos(p.lat)*Math.sin(lon),y=Math.sin(p.lat),z=Math.cos(p.lat)*Math.cos(lon);
+      if(z<0.12)return;
+      ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,3.4,0,7);
+      ctx.fillStyle='rgba(17,17,17,'+(0.25+z*0.65)+')';ctx.fill();
+    });
+    pins.forEach(function(p){
+      var lon=p[1]+rot,x=Math.cos(p[0])*Math.sin(lon),y=Math.sin(p[0]),z=Math.cos(p[0])*Math.cos(lon);
+      if(z<0.25)return;
+      ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,8,0,7);
+      ctx.fillStyle='#ff4fa3';ctx.fill();ctx.lineWidth=3.5;ctx.strokeStyle='#111';ctx.stroke();
+      ctx.beginPath();ctx.arc(cx+x*R,cy-y*R,2.6,0,7);ctx.fillStyle='#fff';ctx.fill();
+    });
+    rot+=0.006;
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
