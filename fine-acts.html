@@ -63,11 +63,29 @@ h2.big{font-size:clamp(42px,7.5vw,96px);margin:24px 0}
 .panel ul{list-style:none;padding:0;display:grid;gap:12px;font-size:19px;font-weight:600}
 .panel li:before{content:"● ";color:var(--hot)}
 .spin{margin-top:26px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.card{border:3px solid var(--black);border-radius:24px;padding:28px;box-shadow:7px 7px 0 var(--black)}
-.card:nth-child(1){background:var(--yellow)}.card:nth-child(2){background:var(--pink)}.card:nth-child(3){background:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px;align-items:stretch}
+.card-controls{display:flex;justify-content:flex-end;margin-top:56px}
+.flip-all{background:#fff;border:3px solid var(--black);border-radius:999px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--black)}
+.flip-all:hover{background:var(--yellow);transform:translateY(-2px) rotate(-1deg)}
+.card{position:relative;min-height:380px;height:100%;perspective:1200px;cursor:pointer;border-radius:24px}
+.card:focus-visible{outline:5px solid var(--hot);outline-offset:7px}
+.card-tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform}
+.card-inner{position:relative;width:100%;height:100%;min-height:380px;transition:transform .65s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:28px;border:3px solid var(--black);border-radius:24px;box-shadow:7px 7px 0 var(--black);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.card:nth-child(1) .card-face{background:var(--yellow)}.card:nth-child(2) .card-face{background:var(--pink)}.card:nth-child(3) .card-face{background:#fff}
+.card-back{transform:rotateY(180deg)}
 .card h3{font-family:"Archivo Black";text-transform:uppercase;font-size:28px;margin-bottom:14px}
 .card p{font-size:17px;line-height:1.55;font-weight:600}
+.card .best-for{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.card .tier-checks{list-style:none;padding:0;display:grid;gap:10px;font-size:17px;line-height:1.4;font-weight:700}
+.card .tier-checks li:before{content:"✓ ";color:var(--hot);font-weight:900}
+.card .flip-hint{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-top:auto;padding-top:18px;opacity:.75}
+.tier-dots{display:flex;justify-content:center;gap:12px;margin-top:26px}
+.tier-dots span{width:16px;height:16px;border-radius:50%;border:3px solid var(--black);background:#fff;box-shadow:2px 2px 0 rgba(17,17,17,.7);transition:.2s}
+.tier-dots span.on{background:var(--hot);transform:scale(1.3)}
+@media(max-width:820px){.card,.card-inner{min-height:340px}.card-controls{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.card-inner,.card.flipped .card-inner{transform:none}.card-back{transform:none;opacity:0;visibility:hidden}.card.flipped .card-front{opacity:0;visibility:hidden}.card.flipped .card-back{opacity:1;visibility:visible}}
 .editorial{background:var(--cream)}
 .cols{columns:2;column-gap:56px;font-size:19px;line-height:1.65;margin-top:40px}
 .cols p{margin-bottom:22px;break-inside:avoid}.cols p:first-child::first-letter{font-family:"Archivo Black";font-size:64px;float:left;line-height:.85;padding-right:12px}
@@ -170,12 +188,6 @@ footer{background:var(--black);color:#fff;padding:56px 0 34px;overflow:hidden}
 .logo-wrap:hover img{transform:scale(1.14) rotate(-2deg)}
 .logo-wrap:after{content:attr(data-name);position:absolute;left:50%;bottom:-8px;transform:translate(-50%,100%) rotate(-2deg);background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;border-radius:999px;padding:5px 13px;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s;z-index:5}
 .logo-wrap:hover:after{opacity:1}
-.card{transform-style:preserve-3d;will-change:transform;cursor:pointer}
-.card-inner{position:relative;transition:transform .6s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d}
-.card.flipped .card-inner{transform:rotateY(180deg)}
-.card-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.card-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
-.card .flip-hint{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-top:16px;opacity:.75}
 .quiz{background:#fff;border:3px solid var(--black);border-radius:28px;box-shadow:10px 10px 0 var(--black);padding:clamp(26px,5vw,44px);margin-top:56px}
 .quiz h3{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(26px,4vw,42px);line-height:1;margin:14px 0 10px}
 .quiz-q{font-size:20px;font-weight:800;margin:22px 0 14px}
@@ -338,11 +350,13 @@ body.rainbow .hero{animation:rainbowBg 2.4s linear infinite}
    <button class="btn spin" id="spinBtn" type="button">Spin the wheel ↻</button>
   </div>
  </div>
- <div class="cards">
+ <div class="card-controls"><button class="flip-all" id="flipAll" type="button" aria-pressed="false">Flip all</button></div>
+ <div class="cards" id="tierCards">
   <article class="card"><h3>Freemium</h3><p>Starting point to explore and connect in a Christian environment. Community support, basic resources, faith based content. Entry as exploration.</p></article>
   <article class="card"><h3>Standard</h3><p>Structured support and community based therapy. Group therapy, personalized workshops, Christian wellness resources. Most choose this as regular rhythm.</p></article>
   <article class="card"><h3>Premium</h3><p>Personalized professional support with comprehensive care. One on one therapy, personalized care plans, priority bookings plus exclusive content. For those who need dedicated time.</p></article>
  </div>
+ <div class="tier-dots" id="tierDots" aria-label="Tiers explored"><span></span><span></span><span></span></div>
  <div class="quiz" id="quizBox">
   <span class="kicker">Find your path</span>
   <h3>Which tier fits you?</h3>
@@ -913,38 +927,90 @@ body.rainbow .hero{animation:rainbowBg 2.4s linear infinite}
     });
   }
 
-  /* 3+4 tier cards: 3D tilt and click to flip */
+  /* 3+4 tier cards: whole-card flip, separate tilt layer */
   var tierBacks=[
-    "Community, basic support, faith content. Entry as exploration.",
-    "Group therapy, personalized workshops, Christian wellness resources.",
-    "One on one therapy, personalized care plans, priority bookings plus exclusive content."
+    {best:"Best for exploring and connecting",items:["Community support","Basic resources","Faith based content"]},
+    {best:"Best for a regular rhythm of support",items:["Group therapy","Personalized workshops","Christian wellness resources"]},
+    {best:"Best for dedicated one on one time",items:["One on one therapy","Personalized care plans","Priority bookings plus exclusive content"]}
   ];
-  $$(".cards .card").forEach(function(card,idx){
+  var tierCards=$$(".cards .card");
+  var explored=[false,false,false];
+  var flipAllBtn=$("#flipAll");
+  var tierDots=$$("#tierDots span");
+  function syncTierUI(){
+    var anyFlipped=tierCards.some(function(c){return c.classList.contains("flipped");});
+    if(flipAllBtn){flipAllBtn.textContent=anyFlipped?"Reset cards":"Flip all";flipAllBtn.setAttribute("aria-pressed",String(anyFlipped));}
+    tierDots.forEach(function(dot,i){dot.classList.toggle("on",!!explored[i]);});
+    var exploredCount=explored.filter(Boolean).length;
+    var dotsWrap=$("#tierDots");
+    if(dotsWrap)dotsWrap.setAttribute("aria-label",exploredCount+" of 3 tiers explored");
+  }
+  function setFlipped(card,idx,flipped){
+    card.classList.toggle("flipped",flipped);
+    card.setAttribute("aria-pressed",String(flipped));
+    var name=card.getAttribute("data-tier-name")||"Tier";
+    card.setAttribute("aria-label",name+" card, "+(flipped?"showing details, tap to flip back":"tap to flip for details"));
+    if(flipped)explored[idx]=true;
+    var tilt=card.querySelector(".card-tilt");
+    if(tilt)tilt.style.transform="";
+    syncTierUI();
+  }
+  tierCards.forEach(function(card,idx){
+    var title=card.querySelector("h3").textContent;
+    card.setAttribute("data-tier-name",title);
+    var tilt=document.createElement("div");tilt.className="card-tilt";
     var inner=document.createElement("div");inner.className="card-inner";
-    var front=document.createElement("div");front.className="card-face";
+    var front=document.createElement("div");front.className="card-face card-front";
     while(card.firstChild)front.appendChild(card.firstChild);
     var hint=document.createElement("p");hint.className="flip-hint";hint.textContent="Tap to flip";
     front.appendChild(hint);
     var back=document.createElement("div");back.className="card-face card-back";
-    var h=document.createElement("h3");h.textContent=front.querySelector("h3").textContent;
-    var p=document.createElement("p");p.textContent=tierBacks[idx]||"";
+    var h=document.createElement("h3");h.textContent=title;
+    var best=document.createElement("p");best.className="best-for";best.textContent=tierBacks[idx].best;
+    var list=document.createElement("ul");list.className="tier-checks";
+    tierBacks[idx].items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.appendChild(li);});
     var hint2=document.createElement("p");hint2.className="flip-hint";hint2.textContent="Tap to flip back";
-    back.appendChild(h);back.appendChild(p);back.appendChild(hint2);
-    inner.appendChild(front);inner.appendChild(back);card.appendChild(inner);
-    card.setAttribute("tabindex","0");card.setAttribute("role","button");
-    card.setAttribute("aria-label",h.textContent+" card, tap to flip");
-    function flip(){card.classList.toggle("flipped");if(window.__tick)window.__tick();}
+    back.appendChild(h);back.appendChild(best);back.appendChild(list);back.appendChild(hint2);
+    inner.appendChild(front);inner.appendChild(back);tilt.appendChild(inner);card.appendChild(tilt);
+    card.setAttribute("tabindex","0");card.setAttribute("role","button");card.setAttribute("aria-pressed","false");
+    card.setAttribute("aria-label",title+" card, tap to flip for details");
+    function flip(){setFlipped(card,idx,!card.classList.contains("flipped"));if(window.__tick)window.__tick();}
     card.addEventListener("click",flip);
-    card.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();flip();}});
+    card.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();flip();}
+      else if(ev.key==="ArrowRight"||ev.key==="ArrowDown"){ev.preventDefault();var next=tierCards[(idx+1)%tierCards.length];if(next)next.focus();}
+      else if(ev.key==="ArrowLeft"||ev.key==="ArrowUp"){ev.preventDefault();var prev=tierCards[(idx+tierCards.length-1)%tierCards.length];if(prev)prev.focus();}
+    });
     if(finePointer&&!reduced){
       card.addEventListener("pointermove",function(ev){
         var r=card.getBoundingClientRect();
         var dx=(ev.clientX-r.left)/r.width-0.5, dy=(ev.clientY-r.top)/r.height-0.5;
-        card.style.transform="perspective(800px) rotateY("+(dx*10)+"deg) rotateX("+(-dy*10)+"deg) translateY(-4px)";
+        tilt.style.transform="rotateY("+(dx*8)+"deg) rotateX("+(-dy*8)+"deg) translateY(-4px)";
       });
-      card.addEventListener("pointerleave",function(){card.style.transform="";});
+      card.addEventListener("pointerleave",function(){tilt.style.transform="";});
     }
   });
+  if(flipAllBtn){
+    flipAllBtn.addEventListener("click",function(){
+      var anyFlipped=tierCards.some(function(c){return c.classList.contains("flipped");});
+      tierCards.forEach(function(card,idx){
+        setTimeout(function(){setFlipped(card,idx,!anyFlipped);},reduced?0:idx*110);
+      });
+      if(window.__tick)window.__tick();
+    });
+  }
+  var tiersSection=$(".tiers");
+  if(tiersSection){
+    tiersSection.addEventListener("keydown",function(ev){
+      if(ev.target&&/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;
+      var idx={"1":0,"2":1,"3":2}[ev.key];
+      if(idx===undefined)return;
+      ev.preventDefault();
+      var card=tierCards[idx];
+      if(card){card.focus();setFlipped(card,idx,!card.classList.contains("flipped"));if(window.__tick)window.__tick();}
+    });
+  }
+  syncTierUI();
 
   /* 5 logo hover pop with name tooltip */
   $$(".logopanel img").forEach(function(img){
