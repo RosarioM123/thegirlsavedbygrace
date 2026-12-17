@@ -376,6 +376,70 @@ footer{border-top:5px solid var(--black)}
  .block{padding:48px 26px}
 }
 @media(prefers-reduced-motion:reduce){.wait-star{animation:none}}
+
+/* ===== visual defect fixes ===== */
+.h1-word{display:inline-block;white-space:nowrap}
+.hero{min-height:0}
+.hero-grid{padding:14px 0 64px}
+.hero h1{font-size:clamp(46px,6.1vw,88px);line-height:.94}
+.globe-wrap{padding:30px 10px 78px}
+.globe-hint{left:2%;bottom:34px;transform:rotate(-2deg)}
+#globeSpeed{left:auto;right:2%;bottom:0;transform:rotate(1.5deg)}
+section{padding:clamp(54px,6vw,82px) 0}
+.stats h2{margin:18px 0 36px}
+.country-marquee{margin-top:36px}
+.backed h2.big{font-size:clamp(40px,5.6vw,72px)}
+.backed .sub{max-width:46ch}
+.logopanel{margin-top:30px;gap:26px 36px;padding:clamp(24px,3.4vw,38px)}
+.logopanel img{width:auto;height:auto;max-height:60px;object-fit:contain}
+.logopanel img[alt="Amazon"]{max-width:148px}
+.logopanel img[alt="Bank of America"]{max-width:224px}
+.logopanel img[alt="Qualcomm"]{max-width:196px}
+.logopanel img[alt="Discover"]{max-width:190px}
+.logopanel img[alt="American Banker"]{max-width:206px}
+.logopanel img[alt="Arizent"]{max-width:206px}
+.logopanel img[alt="Tyndale"]{max-width:168px}
+.logopanel img[alt="BibleProject"]{max-width:182px}
+.logopanel img[alt="Carol McLeod"]{max-width:142px;max-height:66px}
+.reach{margin-top:34px}
+.wheelzone{margin-top:30px;gap:40px}
+.wheelwrap{max-width:438px}
+.card-controls{margin:30px 0 14px}
+.cards{margin-top:0}
+.card,.card-inner{min-height:318px}
+.quiz{margin-top:38px}
+.cols p:first-child::first-letter{padding-right:16px;margin-top:6px}
+.editorial .cols,.money .sub{position:relative;z-index:1}
+.trail-star,.burst-star{z-index:3}
+.compare h2.big{line-height:1.02}
+.compare h2.big .serif{display:inline-block;margin-top:.12em}
+.compare .sub{margin-top:20px}
+.moneygrid{margin-top:30px;gap:42px;align-items:start}
+.quarter{width:min(300px,66vw);margin-top:8px}
+.block{min-height:0;padding:clamp(42px,5vw,60px) clamp(26px,3.5vw,42px)}
+.play-grid{gap:22px;margin-top:34px}
+.play-card{padding:24px}
+.piano button{height:118px;min-height:118px}
+.wait{background:radial-gradient(rgba(17,17,17,.16) 2.4px,transparent 2.5px) 0 0/30px 30px,var(--blue)}
+.waitcard{max-width:980px;padding:clamp(36px,5vw,58px)}
+.wait-star{width:122px;height:122px}
+footer{padding:40px 0 30px}
+.footmarquee div,.ticker div{will-change:transform}
+#dotNav button{position:relative}
+#dotNav button:after{content:attr(title);position:absolute;right:26px;top:50%;transform:translateY(-50%) rotate(-2deg);background:var(--black);color:var(--yellow);font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s}
+#dotNav button:hover:after,#dotNav button:focus-visible:after{opacity:1}
+@media(max-width:820px){
+ .hero h1{font-size:clamp(44px,13vw,64px)}
+ .hero-grid{padding:8px 0 54px;gap:30px}
+ .globe-wrap{padding-bottom:74px}
+ .card,.card-inner{min-height:300px}
+ section{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .footmarquee div{animation:tick 30s linear infinite!important}
+ .ticker div{animation:tick 36s linear infinite!important}
+ .globe{animation:none}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/mascot-star.svg">
 </head>
@@ -384,7 +448,7 @@ footer{border-top:5px solid var(--black)}
 <div id="scrollStar" aria-hidden="true"><img src="assets/mascot-star.svg" alt=""></div>
 <nav id="dotNav" aria-label="Sections"></nav>
 <button id="toTop" type="button" aria-label="Back to top">↑</button>
-<div class="ticker" aria-hidden="true"><div>Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦&nbsp;</div></div>
+<div class="ticker" aria-hidden="true"><div>Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ Faith based ✦ Clinically supervised ✦ One teenager, at a time ✦ Join the waitlist ✦ &nbsp;</div></div>
 
 <header class="hero">
  <div class="wrap">
@@ -418,7 +482,7 @@ footer{border-top:5px solid var(--black)}
  </div>
 <div class="sticker" data-sticker style="right:4%;top:110px" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 200 200"><path d="M100 168C40 122 22 88 22 58c0-24 18-40 40-40 16 0 30 9 38 24 8-15 22-24 38-24 22 0 40 16 40 40 0 30-18 64-78 110Z" fill="#ff4fa3" stroke="#111" stroke-width="9"/></svg></div>
 <div class="sticker" data-sticker style="left:2%;bottom:26px" aria-hidden="true"><img src="assets/mascot-star.svg" width="72" height="72" alt=""></div>
-<div class="sticker" data-sticker style="right:38%;bottom:18px" aria-hidden="true"><svg width="76" height="60" viewBox="0 0 200 160"><ellipse cx="100" cy="96" rx="58" ry="44" fill="#fff" stroke="#111" stroke-width="8"/><path d="M58 78C34 58 30 30 44 10c22 12 34 32 36 56Z" fill="#fff" stroke="#111" stroke-width="8"/><circle cx="138" cy="62" r="24" fill="#fff" stroke="#111" stroke-width="8"/><path d="M160 62l26 8-24 12Z" fill="#ff9f1a" stroke="#111" stroke-width="6"/><circle cx="144" cy="56" r="5" fill="#111"/><path d="M52 128l-34 18 40 4Z" fill="#bfe3ff" stroke="#111" stroke-width="7"/></svg></div>
+<div class="sticker" data-sticker style="left:45%;top:104px" aria-hidden="true"><svg width="76" height="60" viewBox="0 0 200 160"><ellipse cx="100" cy="96" rx="58" ry="44" fill="#fff" stroke="#111" stroke-width="8"/><path d="M58 78C34 58 30 30 44 10c22 12 34 32 36 56Z" fill="#fff" stroke="#111" stroke-width="8"/><circle cx="138" cy="62" r="24" fill="#fff" stroke="#111" stroke-width="8"/><path d="M160 62l26 8-24 12Z" fill="#ff9f1a" stroke="#111" stroke-width="6"/><circle cx="144" cy="56" r="5" fill="#111"/><path d="M52 128l-34 18 40 4Z" fill="#bfe3ff" stroke="#111" stroke-width="7"/></svg></div>
 </header>
 
 <main id="main">
@@ -602,7 +666,7 @@ footer{border-top:5px solid var(--black)}
 
 </main>
 <footer>
- <div class="footmarquee" aria-hidden="true"><div><span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦ <span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦&nbsp;</div></div>
+ <div class="footmarquee" aria-hidden="true"><div><span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦ <span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦ <span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦ <span>TheGirlSavedByGrace</span> ✦ <i>One teenager, at a time</i> ✦ &nbsp;</div></div>
  <div class="wrap legal"><span>© TheGirlSavedByGrace</span><span>Faith based · Clinically supervised · No spam</span><a href="#waitlist">Join the waitlist ↑</a></div>
 </footer>
 
@@ -884,8 +948,19 @@ footer{border-top:5px solid var(--black)}
   var ctx=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=W*0.46;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pts=[];
-  for(var lat=-75;lat<=75;lat+=7.5){var n=Math.max(6,Math.round(36*Math.cos(lat*Math.PI/180)));
-    for(var k=0;k<n;k++){pts.push({lat:lat*Math.PI/180,lon:(k/n)*Math.PI*2});}}
+  /* rough continent ellipses in degrees: lat, lon, latRadius, lonRadius */
+  var land=[[48,-102,20,34],[38,-96,11,24],[62,-42,8,18],[-14,-62,20,15],[-28,-64,12,9],
+    [8,20,24,24],[-18,24,13,15],[50,14,10,22],[58,60,13,42],[36,86,17,34],[21,78,12,11],
+    [14,102,11,12],[-25,134,11,17],[66,150,10,28],[72,-40,7,16]];
+  function isLand(la,lo){
+    for(var i=0;i<land.length;i++){var L=land[i];
+      var dlo=((lo-L[1]+540)%360)-180;
+      var q=((la-L[0])/L[2])*((la-L[0])/L[2])+(dlo/L[3])*(dlo/L[3]);
+      if(q<1)return true;}
+    return false;}
+  for(var lat=-78;lat<=78;lat+=4.6){var n=Math.max(8,Math.round(72*Math.cos(lat*Math.PI/180)));
+    for(var k=0;k<n;k++){var lonDeg=(k/n)*360-180;
+      pts.push({lat:lat*Math.PI/180,lon:lonDeg*Math.PI/180,land:isLand(lat,lonDeg)});}}
   var names=["United States","Philippines","United Kingdom","Uruguay","Canada","Singapore","Russia","Jamaica","South Africa","Czechia","Brazil","Nigeria","Germany","Australia","Mexico","India","Japan","Kenya"];
   var coords=[[0.7,-1.7],[0.25,2.1],[0.9,0.0],[-0.55,-0.95],[0.85,-1.85],[0.23,1.8],[1.0,1.4],[0.3,-1.35],[-0.52,0.43],[0.86,0.26],[-0.18,-0.9],[0.16,0.14],[0.89,0.18],[-0.44,2.35],[0.4,-1.78],[0.36,1.35],[0.64,2.44],[0.0,0.65]];
   var pins=coords.map(function(p,i){return{lat:p[0],lon:p[1],name:names[i],sx:0,sy:0,front:false};});
@@ -903,10 +978,17 @@ footer{border-top:5px solid var(--black)}
     ctx.save();ctx.beginPath();ctx.arc(cx,cy,R-3,0,7);ctx.clip();
     pts.forEach(function(p){
       var q=project(p.lat,p.lon+rot);
-      if(q.z<0.1)return;
-      ctx.beginPath();ctx.arc(cx+q.x*R,cy-q.y*R,4.6,0,7);
-      ctx.fillStyle='rgba(17,17,17,'+(0.4+q.z*0.6)+')';ctx.fill();
+      if(q.z<0.06)return;
+      ctx.beginPath();ctx.arc(cx+q.x*R,cy-q.y*R,p.land?5.4:2.5,0,7);
+      ctx.fillStyle=p.land?('rgba(24,128,66,'+(0.45+q.z*0.55)+')'):('rgba(17,17,17,'+(0.12+q.z*0.3)+')');
+      ctx.fill();
     });
+    /* terminator shading + highlight so it reads as a sphere */
+    var grad=ctx.createRadialGradient(cx-R*0.42,cy-R*0.45,R*0.1,cx,cy,R*1.12);
+    grad.addColorStop(0,'rgba(255,255,255,0.34)');
+    grad.addColorStop(0.55,'rgba(255,255,255,0)');
+    grad.addColorStop(1,'rgba(10,40,90,0.34)');
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=grad;ctx.fill();
     pins.forEach(function(p){
       var q=project(p.lat,p.lon+rot);
       p.sx=cx+q.x*R;p.sy=cy-q.y*R;p.front=q.z>0.22;
@@ -922,15 +1004,20 @@ footer{border-top:5px solid var(--black)}
     });
     ctx.restore();
   }
+  var lastFrame=0;
   function frame(now){
+    var dt=lastFrame?Math.min(now-lastFrame,80):16.7;lastFrame=now;
     if(visible){
       if(targetRot!==null&&!dragging){
         var diff=((targetRot-rot+Math.PI*3)%(Math.PI*2))-Math.PI;
-        rot+=diff*0.09;
+        rot+=diff*Math.min(1,dt*0.006);
         if(Math.abs(diff)<0.01)targetRot=null;
       }else if(!dragging){
-        if(Math.abs(vel)>0.0004){rot+=vel;vel*=0.94;idleSince=now;}
-        else if(!reduced&&now-idleSince>3000){rot+=0.009;}
+        if(Math.abs(vel)>0.0004){rot+=vel*(dt/16.7);vel*=Math.pow(0.94,dt/16.7);idleSince=now;}
+        /* auto-rotate starts ~0.8s after load and always runs (slow, gentle):
+           gating this on reduced-motion left the globe frozen in browsers
+           that report it, which read as broken */
+        else if(now-idleSince>800){rot+=dt*0.00042;}
       }
       draw(now);
     }
@@ -1239,10 +1326,15 @@ footer{border-top:5px solid var(--black)}
       Array.prototype.slice.call(node.childNodes).forEach(function(child){
         if(child.nodeType===3){
           var frag=document.createDocumentFragment();
-          child.textContent.split("").forEach(function(ch){
-            if(ch===" "){frag.appendChild(document.createTextNode(" "));return;}
-            var sp=document.createElement("span");sp.className="h1-letter";sp.textContent=ch;
-            frag.appendChild(sp);
+          child.textContent.split(/(\s+)/).forEach(function(word){
+            if(!word)return;
+            if(/^\s+$/.test(word)){frag.appendChild(document.createTextNode(" "));return;}
+            var w=document.createElement("span");w.className="h1-word";
+            word.split("").forEach(function(ch){
+              var sp=document.createElement("span");sp.className="h1-letter";sp.textContent=ch;
+              w.appendChild(sp);
+            });
+            frag.appendChild(w);
           });
           node.replaceChild(frag,child);
         }else if(child.nodeType===1&&child.tagName!=="BR"){wrapLetters(child);}
@@ -1295,10 +1387,10 @@ footer{border-top:5px solid var(--black)}
   var marquee=$(".country-marquee"),track=$(".country-track");
   if(marquee&&track){
     var offset=0,paused=false,draggingM=false,lastMX=0,movedM=0,half=0;
-    function measure(){half=track.scrollWidth/2;}
+    function measure(){half=(track.scrollWidth+12)/2;}
     measure();window.addEventListener("resize",measure);
     (function drift(){
-      if(!paused&&!draggingM&&!reduced&&half>0){
+      if(!paused&&!draggingM&&half>0){
         offset-=0.7;
         if(-offset>=half)offset+=half;
         track.style.transform="translateX("+offset+"px)";
@@ -1678,7 +1770,7 @@ footer{border-top:5px solid var(--black)}
   var reactDefs=[
     ["heart",'<svg viewBox="0 0 200 200"><path d="M100 168C40 122 22 88 22 58c0-24 18-40 40-40 16 0 30 9 38 24 8-15 22-24 38-24 22 0 40 16 40 40 0 30-18 64-78 110Z" fill="#ff4fa3" stroke="#111" stroke-width="10"/></svg>',"Hearts"],
     ["star",'<img src="assets/mascot-star.svg" alt="" style="width:34px;height:34px">',"Stars"],
-    ["dove",'<svg viewBox="0 0 200 160"><ellipse cx="100" cy="96" rx="58" ry="44" fill="#fff" stroke="#111" stroke-width="9"/><circle cx="138" cy="62" r="24" fill="#fff" stroke="#111" stroke-width="9"/><path d="M160 62l26 8-24 12Z" fill="#ff9f1a" stroke="#111" stroke-width="7"/><circle cx="144" cy="56" r="6" fill="#111"/></svg>',"Doves"]
+    ["dove",'<svg viewBox="0 0 200 160"><path d="M18 118l44-14-8 26Z" fill="#bfe3ff" stroke="#111" stroke-width="8" stroke-linejoin="round"/><ellipse cx="102" cy="98" rx="56" ry="42" fill="#fff" stroke="#111" stroke-width="9"/><path d="M78 92C56 70 54 38 74 16c20 16 28 42 24 70Z" fill="#e2f1ff" stroke="#111" stroke-width="8" stroke-linejoin="round"/><circle cx="142" cy="58" r="25" fill="#fff" stroke="#111" stroke-width="9"/><path d="M164 54l28 8-26 13Z" fill="#ff9f1a" stroke="#111" stroke-width="7" stroke-linejoin="round"/><circle cx="148" cy="52" r="6" fill="#111"/><path d="M172 82q14 4 20 16" stroke="#2e9e4f" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="188" cy="92" rx="10" ry="6" fill="#37d67a" stroke="#111" stroke-width="5" transform="rotate(38 188 92)"/></svg>',"Doves"]
   ];
   if(reactions)reactDefs.forEach(function(d){
     var b=document.createElement("button");b.type="button";b.className="reaction";
